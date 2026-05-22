@@ -1,100 +1,150 @@
 ---
-title: Creating Your First Agent
-description: Build your first AIDA agent using the new 3-step wizard — choose a mode, add company info, and test it live.
+title: "Creating Your First Agent"
+description: "In this guide, you'll go from a blank account to a live agent answering real questions, in about 10 minutes. No coding, no training phrases."
 ---
 
-import { Callout, Steps } from 'nextra/components'
+import { Callout } from 'nextra/components'
 
 # Creating Your First Agent
 
-AIDA has moved to an **Agentic AI** model. Instead of building chatbots from intents, triggers, and entities, you now create an **agent** with a system prompt, connected tools, and a model. AIDA walks you through it in a three-step wizard.
+In this guide, you'll go from a blank account to a live agent answering real questions, in about 10 minutes. No coding, no training phrases.
+
+## What you'll build
+
+A working AI agent that:
+
+- **Greets users** with a welcome message you choose.
+- **Answers questions** about your business — about your products, your hours, your policies — using a knowledge base you give it (if you provide a website URL, AIDA can index it for you).
+- **Has its own voice and personality** based on a description you write in plain English.
+- **Runs in a live test console** so you can try it before publishing.
+
+You'll publish it to a channel (web, WhatsApp, voice) in a separate article — see [Channels](/channels) when you're ready.
+
+## Before you begin
+
+- You're **signed in to AIDA** in a team where you have the **Team Owner**, **Manager**, **AIDA Admin**, or **AIDA User** role.
+- You've thought about **what the agent is for** in one sentence. Examples:
+    - *"Answer customer questions about our coffee shop's hours, menu, and locations."*
+    - *"Handle frequently asked questions for our HR team about benefits, vacation, and payroll."*
+    - *"Book service appointments and check appointment status for our auto repair shop."*
+- *(Optional)* A **website URL** you'd like the agent to learn from. If you have one, AIDA can read it, index the content, and have your agent answer from it automatically.
 
 <Callout type="warning">
-  **Intents are being deprecated.** Existing intent-based bots continue to work, but all new bots should be built as agents. Intents, triggers, and entities will be fully phased out by **end of 2026**. See [Intents & Entities (Legacy)](/intents-entities) if you're maintaining an existing bot.
+**Heads up: intents and entities are deprecated.** If you've used AIDA in the past, you might remember building bots by writing dozens of intents, training phrases, and entity definitions. **You don't have to do that anymore.** Agents understand language natively. If you're maintaining an existing intent-based bot, see [Intents & Entities (Legacy)](/intents-entities); for everything new, follow this guide.
 </Callout>
 
-## Step 1 — Agent Mode
+## Open the wizard
 
-Choose how your agent interacts with users.
+1. From the **Home page**, click the **+ Create** button (top-right).
+2. The Agent wizard opens on **Step 1 — Agent Mode**.
+
+## Step 1 — Choose an agent mode
+
+AIDA asks how your agent will interact with users. There are two options.
 
 | Mode | When to pick it |
 |---|---|
-| **Standard** | Text-based assistants with Speech-to-Text (STT) and Text-to-Speech (TTS) support. Great when flexibility and tool usage are priorities. Can be used as a flow node (node settings only). Guardrails still under development. |
-| **Realtime Voice** | Low-latency, real-time voice interactions using natural speech. Optimized for phone calls and live conversations — input and output flow seamlessly with minimal delay. Ideal for conversational AI that mimics human-like interactions. Guardrails and PII are still under development and not yet enforced. |
-
-<Callout>
-  If your agent needs to call external tools (APIs, knowledge bases, databases), pick **Standard** — it has full tool-calling support today.
-</Callout>
-
-Click **Continue** after selecting.
-
-## Step 2 — Company Info
-
-Teach your agent about your business. AIDA uses this information to build a default system prompt, so the more specific you are here, the less you'll edit later.
-
-The form asks for: **Agent Name**, **Primary Language**, **Company Name**, **Website URL**, **Welcome message**, and a short description of **what your AI assistant should do**.
-
-<Steps>
-
-### Name your agent
-
-**Agent Name** — a friendly name users will see (e.g., `Alex`, `Sarah`, `Jordan`).
-
-### Pick a primary language
-
-**Primary Language** — the language your agent speaks by default. You can add supported languages later from the Language tab.
-
-### Add company details
-
-- **Company Name** — used in the agent's introduction
-- **Website URL** — lets the agent reference your website in responses
-
-### Write a welcome message
-
-**Welcome message** — describe how your agent should greet users. One or two sentences is enough. Example: *"Hi, I'm Alex from Acme. I can help with order status, returns, and product questions."*
-
-### Describe what the agent should do
-
-**What should your AI assistant do?** — plain-English description of the agent's responsibilities. AIDA auto-generates a detailed system prompt from this, so be specific.
-
-Example input:
-
-> *Answer customer questions, book appointments, take orders, and check order status.*
-
-</Steps>
-
-Click **Continue** to provision the agent.
-
-## Step 3 — Test It
-
-AIDA spins up your agent with a default model and voice and hands you a live test console that shows the agent's key details next to an interactive preview.
-
-You'll see:
-
-- **Model** — the LLM powering the agent (for Realtime Voice, typically Gemini Live or a GPT-realtime variant)
-- **Voice Name** — the TTS/Realtime voice (e.g., `Puck`)
-- **Language** — the primary language you picked
-
-**Try it:**
-
-- Hit the **mic** to start talking (Realtime Voice) or type into the chat (Standard)
-- Wait for the **Ready to talk** indicator to go green
-- Ask your agent something it should handle based on your description
+| **Standard** | Text-first agent. Users type, the agent replies in text. You can add speech-to-text and text-to-speech to it later, but the strength here is **calling tools** — looking things up in your KB, hitting APIs, running flows. Pick this if you're not sure. |
+| **Realtime Voice** | A low-latency voice-first agent for phone calls. Users *speak*, the agent listens and replies in natural speech with minimal delay. Pick this for a phone-line agent or any voice-only experience. |
 
 <Callout type="info">
-  **Realtime Voice tips:**
-  - Speak clearly and naturally — the agent responds when you finish a thought
-  - Use a quiet environment for best transcription quality
+**When in doubt, pick Standard.** Standard agents are more flexible. You can always switch modes later, but most teams stay on Standard for the long run.
 </Callout>
 
-When you're ready to fine-tune, click **Go to Agent Configuration**. See the full [Agent Configuration](/bot-settings/agent-configuration) reference for prompts, model, tools, voice, and language settings.
+Click **Continue**.
+
+## Step 2 — Tell AIDA about your business
+
+This is the most important screen — AIDA uses what you write here to build the agent's system prompt and welcome message. The more specific you are, the less you'll have to edit afterward.
+
+1. **Agent Name** — what users will see when they chat with the agent. Pick a friendly name (e.g., `Alex`, `Sarah`, `Jordan`).
+
+2. **Primary Language** — the language the agent speaks by default. You can add more languages later from the Language tab.
+
+3. **Organization Name** — your company name. AIDA uses it in the agent's introductions ("Hi, I'm Alex from Acme Coffee").
+
+4. **Website URL** *(optional)* — your company's website. If you fill this in and your team has website crawling enabled, AIDA will read the site and turn it into a knowledge base for the agent. The agent can then answer questions grounded in your real pages.
+
+5. **Crawl entire website** *(checkbox, appears if crawling is enabled)*
+
+    - **On** — AIDA walks the whole site. Good when you want the agent to know everything that's public.
+    - **Off** — AIDA only reads the single page at the URL. Faster, and a good choice if most of what you want is on one landing page.
+
+6. **Welcome Message** — what the agent says on the first turn of every conversation. Keep it short and warm:
+
+    > *"Hi! I'm Alex from Acme Coffee. I can help with our hours, locations, menu, and ordering. What can I do for you today?"*
+
+7. **What should your AI assistant do?** — a plain-English description of the agent's job. AIDA uses this to **auto-generate the full system prompt** — including step-by-step instructions, tone, and escalation rules — so be as specific as you can.
+
+    > *"Answer customer questions about Acme Coffee's hours, locations, menu, and ordering. If a customer asks about catering, take their name, email, and a brief description of their event, then tell them our catering team will follow up within one business day. Be friendly and concise."*
+
+Click **Continue**. AIDA provisions the agent, generates the prompt, indexes your website (if you provided one), and advances to Step 3.
+
+<Callout>
+**What's happening behind the scenes.** AIDA is doing three things at once: creating the agent record, expanding your description into a full system prompt, and (if applicable) crawling and indexing your website into a Knowledge Base attached to the agent as a tool. This usually takes 10–30 seconds.
+</Callout>
+
+## Step 3 — Test your agent
+
+The wizard hands you a live test console showing three details about your new agent:
+
+- **Model** — the LLM running the agent. AIDA picks a sensible default for your mode.
+- **Voice Name** — the voice your agent speaks with (Realtime Voice only).
+- **Language** — the primary language you picked.
+
+Now try it out.
+
+### If you picked Standard
+
+- Type a question into the chat box at the bottom and press Enter.
+- The agent replies. Try the questions a real user might ask:
+    - *"What are your hours?"*
+    - *"Do you have decaf?"*
+    - *"Can you cater my office party?"*
+
+### If you picked Realtime Voice
+
+- Click the **mic** button.
+- Wait for the **Ready to talk** indicator to turn green.
+- Speak naturally. The agent listens and responds in real time.
+
+<Callout type="info">
+**Realtime Voice tips.** - Speak clearly and **finish a thought before pausing** — the agent commits on a pause.
+- Use a **quiet environment** for crisp transcription.
+- On the first call, the agent may take a second to warm up. Subsequent calls are faster.
+</Callout>
+
+### What if the agent gives a wrong answer?
+
+This is normal on the first test. A few common reasons and fixes:
+
+| What's happening | What to do |
+|---|---|
+| "I don't have that information" — but you know the page exists | Wait 30 seconds and try again; crawling may still be in progress |
+| Confidently wrong answer | The website didn't have the info, or it was buried. Add the info to the KB directly via the Knowledge Base section |
+| Misses the user's intent | The system prompt isn't specific enough. Edit it in Agent Configuration |
+| Wrong tone | Add tone instructions to the prompt ("Be formal and concise" / "Be warm and chatty") |
+
+You'll dive deeper into all of these in [Agent Configuration](/bot-settings/agent-configuration).
+
+## You did it
+
+When you're happy with the test, click **Go to Agent Configuration** to fine-tune. This is where you'll spend most of your editing time once the agent is live.
+
+## Who can create agents
+
+| Capability | Status |
+|---|---|
+| AI Agents must be enabled for your team | Usually on by default. If you don't see **+ Create**, contact your Enterprise Bot account team to enable it. |
+| Your role | Team Owner, Manager, AIDA Admin, or AIDA User. AIDA Dashboard users can view but not create. |
 
 ## What's next?
 
-| If you want to... | Go to |
+| If you want to… | Go to |
 |---|---|
-| Edit the prompt, change model, tune tokens | [Agent Configuration](/bot-settings/agent-configuration) |
-| Connect the agent to external systems | [Integrations (Flows)](/integrations) |
-| Publish the agent on web / voice / WhatsApp | [Channels](/channels) |
-| Measure agent performance | [Analytics](/analytics) |
-| Invite teammates | [Users & Permissions](/account-admin/users-permissions) |
+| Tune the prompt, model, or tools | [Agent Configuration](/bot-settings/agent-configuration) |
+| Add more sources to your knowledge base | [Data & Tools → KB Tool](/integrations/data-tools) |
+| Build a multi-step workflow | [Flows Basics](/integrations/flows-basics) |
+| Publish the agent on a channel | [Channels overview](/channels) |
+| Measure how the agent's doing | [Live Data](/analytics/live-data) |
+| Invite teammates to help | [Users & Permissions](/account-admin/users-permissions) |

@@ -1,6 +1,6 @@
 ---
-title: Home Page Guide
-description: Understanding the bot Home Page and the completion percentage indicator.
+title: "Home Page Guide"
+description: "After opening a bot, you land on its **Home Page** — an overview of everything you need to configure to take the bot live. A progress bar on the right tracks how complete your bot is."
 ---
 
 import { Callout } from 'nextra/components'
@@ -34,17 +34,17 @@ The **Mega Menu** is the icon grid in the top-right of every page, next to the l
 **TEAM CONFIGS** — settings that apply across the whole team:
 
 | Item | Opens |
-|---|---|
+|----|----|
 | **Assistants** | The Assistants (Agents) listing page where you create and manage agents. |
 | **Tools** <sup>β</sup> | The team-level tool library — APIs, KBs, Tables, Files, SQL, Webpages — that any agent can pull from. |
 | **DocBrain** | The DocBrain knowledge-base manager. |
 | **Flows** | The Flows listing page (also reachable from the Bot Selection page). |
-| **User rights** | The team's role and permission settings. |
+| **User rights** | The team’s role and permission settings. |
 
 **EB APPS** — companion EnterpriseBot products:
 
 | Item | Opens |
-|---|---|
+|----|----|
 | **Product Engine** | The Product Engine app. |
 | **Agent Status** | A live dashboard of agent availability for human-handoff routing. |
 | **Audit View** | The audit-log viewer for compliance and review. |
@@ -56,47 +56,47 @@ The percentage you see at the top of the Home Page tracks how much of the essent
 
 ### Standard (non-DocBrain) bots
 
-| Step | Progress added |
-|---|---|
-| Bot created | 0% |
-| Customize Chat UI | +25% |
-| Configure welcome message | +25% |
-| Go-Live | +25% |
-| **Total without DocBrain** | **75%** |
+| Step                       | Progress added |
+|----------------------------|----------------|
+| Bot created                | 0%             |
+| Customize Chat UI          | +25%           |
+| Configure welcome message  | +25%           |
+| Go-Live                    | +25%           |
+| **Total without DocBrain** | **75%**        |
 
 If you then add DocBrain data, the completion breakdown changes:
 
-| Step | Progress added |
-|---|---|
-| Customize Chat UI | 20% |
-| Configure welcome message | 20% |
-| Embed on website *(recommended)* | 20% |
-| Manage data source(s) and process | 20% |
-| Configure prompt | 20% |
-| **Total with DocBrain** | **100% once indexing is complete** |
+| Step                              | Progress added                     |
+|-----------------------------------|------------------------------------|
+| Customize Chat UI                 | 20%                                |
+| Configure welcome message         | 20%                                |
+| Embed on website *(recommended)*  | 20%                                |
+| Manage data source(s) and process | 20%                                |
+| Configure prompt                  | 20%                                |
+| **Total with DocBrain**           | **100% once indexing is complete** |
 
-<Callout>
-  **Configure prompt** is only unlocked for DocBrain bots. Regular bots see it as disabled.
+<Callout type="info">
+**Configure prompt** is only unlocked for DocBrain bots. Regular bots see it as disabled.
 </Callout>
 
 ### DocBrain bots
 
-| Step | Progress added |
-|---|---|
-| Bot created, indexing in progress | 0% |
-| Indexing complete (Test DocBrain) | +20% |
-| Customize Chat UI | +20% |
-| Configure welcome message | +20% |
-| Go-Live | +20% |
-| Configure prompt | +20% |
-| **Total** | **100%** |
+| Step                              | Progress added |
+|-----------------------------------|----------------|
+| Bot created, indexing in progress | 0%             |
+| Indexing complete (Test DocBrain) | +20%           |
+| Customize Chat UI                 | +20%           |
+| Configure welcome message         | +20%           |
+| Go-Live                           | +20%           |
+| Configure prompt                  | +20%           |
+| **Total**                         | **100%**       |
 
 ## Home Page quick links
 
 The Home Page surfaces shortcuts to the things you most commonly configure next. Each card links to the full page for that setting:
 
 | Card | What it opens |
-|---|---|
+|----|----|
 | **No DocBrain added** | RAG Configs — add existing DocBrain or create new |
 | **DocBrain name** *(if added)* | The DocBrain page for your indexed content |
 | **Customize Chat UI** | Chatbot appearance editor |
@@ -108,6 +108,6 @@ The Home Page surfaces shortcuts to the things you most commonly configure next.
 
 A green checkmark appears once that step is complete.
 
-## What "ready to go live" means
+## What “ready to go live” means
 
-Your bot's status changes to **"Your bot is now ready to go live"** once all mandatory criteria are met — which varies by bot type. Keep an eye on the status card on the right of the Home Page for the current state.
+Your bot’s status changes to **“Your bot is now ready to go live”** once all mandatory criteria are met — which varies by bot type. Keep an eye on the status card on the right of the Home Page for the current state.

@@ -1,23 +1,23 @@
 ---
-title: Integrations and flows overview
-description: Understand what AIDA Flows are, how agents trigger them, and where to go next.
+title: "Integrations and flows overview"
+description: "**Flows** is AIDA’s visual automation builder. You use it to connect your bot to external systems — APIs, databases, knowledge bases, AI services — without writing a full application."
 ---
 
-import { Callout, Cards } from 'nextra/components'
+import { Callout } from 'nextra/components'
 
 # Integrations and flows overview
 
-**Flows** is AIDA's visual automation builder. You use it to connect your bot to external systems — APIs, databases, knowledge bases, AI services — without writing a full application. You build a flow by dragging nodes onto a canvas and wiring them together, then expose that flow to your agent as a tool the agent can call during a conversation.
+**Flows** is AIDA’s visual automation builder. You use it to connect your bot to external systems — APIs, databases, knowledge bases, AI services — without writing a full application. You build a flow by dragging nodes onto a canvas and wiring them together, then expose that flow to your agent as a tool the agent can call during a conversation.
 
 This article introduces flows and points you to the right article for the task you want to do.
 
 **In this article**
 
-- [What you can do with flows](#what-you-can-do-with-flows)
-- [How flows fit with the rest of AIDA](#how-flows-fit-with-the-rest-of-aida)
-- [Where to go next](#where-to-go-next)
-- [How to open the Flows page](#how-to-open-the-flows-page)
-- [Related articles](#related-articles)
+- What you can do with flows
+- How flows fit with the rest of AIDA
+- Where to go next
+- How to open the Flows page
+- Related articles
 
 ## What you can do with flows
 
@@ -27,21 +27,21 @@ Use flows to:
 - **Query data** — run SQL against a read-only database, query a CSV table, or read from a DocBrain knowledge base.
 - **Work with AI** — combine LLM, RAG, classifier, entity-extraction, and full Agentic AI nodes in a single flow.
 - **Build multi-step logic** — branch with If/Else, transform data with Change and Template, pace execution with Delay.
-- **Hand off to a human** — route the conversation to a live agent when the bot can't resolve the request.
+- **Hand off to a human** — route the conversation to a live agent when the bot can’t resolve the request.
 
 ### Why flows?
 
 - **Visual, not code-heavy** — design complex logic by wiring nodes instead of writing code.
 - **Everything in one place** — no switching between a bot builder and a separate integration tool.
 - **Versioned and auditable** — every change is logged with who did it and when; you can revert at any time.
-- **Lockable** — lock a flow to prevent accidental edits while it's running in production.
+- **Lockable** — lock a flow to prevent accidental edits while it’s running in production.
 - **Preview at design time** — card nodes show inline previews so you can validate layouts before shipping.
 
 ## How flows fit with the rest of AIDA
 
 At runtime, a flow is one of the tools an agent can use:
 
-- **Agents** read the conversation and decide what's needed. They pick the right tool — a flow, a knowledge base, an API, and so on — and call it.
+- **Agents** read the conversation and decide what’s needed. They pick the right tool — a flow, a knowledge base, an API, and so on — and call it.
 - **Flows** execute the integration logic. They call external systems, fetch data, and shape the response.
 - **Channels** deliver the result back to the user on the web widget, voice, WhatsApp, or whichever channel the conversation started on.
 
@@ -53,34 +53,27 @@ Both agent modes can launch a flow the same way:
 You register a flow as an agent tool from **Agent Configuration → Tools**. See [Configuring your agent](/bot-settings/agent-configuration#tools) for the full walkthrough.
 
 <Callout type="warning">
-  **Important:** Intents used to trigger flows through a **Response → Action** route ID. This still works for bots that were built before AIDA moved to agents, but it's deprecated and being phased out by the end of 2026. For any new work, use agent tool calls instead. See [Intents and entities (Legacy)](/intents-entities).
+**Important:** Intents used to trigger flows through a **Response → Action** route ID. This still works for bots that were built before AIDA moved to agents, but it’s deprecated and being phased out by the end of 2026. For any new work, use agent tool calls instead. See [Intents and entities (Legacy)](/intents-entities).
 </Callout>
 
 ## Where to go next
 
-Pick the article that matches what you're trying to do.
+Pick the article that matches what you’re trying to do.
 
-<Cards>
-  <Cards.Card title="Managing flows in AIDA" href="/integrations/flows-basics" arrow />
-  <Cards.Card title="Working in the flow workspace" href="/integrations/workspace" arrow />
-  <Cards.Card title="AI and agent nodes" href="/integrations/ai-agents" arrow />
-  <Cards.Card title="Conversation nodes" href="/integrations/conversation-nodes" arrow />
-  <Cards.Card title="Start, logic, and dev nodes" href="/integrations/logic-dev" arrow />
-  <Cards.Card title="Data and tool integrations" href="/integrations/data-tools" arrow />
-</Cards>
+<a href="/integrations/flows-basics" class="x:group x:focus-visible:nextra-focus nextra-card x:flex x:flex-col x:justify-start x:overflow-hidden x:rounded-lg x:border x:border-gray-200 x:text-current x:no-underline x:dark:shadow-none x:hover:shadow-gray-100 x:dark:hover:shadow-none x:shadow-gray-100 x:active:shadow-sm x:active:shadow-gray-200 x:transition-all x:duration-200 x:hover:border-gray-300 x:bg-transparent x:shadow-sm x:dark:border-neutral-800 x:hover:bg-slate-50 x:hover:shadow-md x:dark:hover:border-neutral-700 x:dark:hover:bg-neutral-900"><span class="x:flex x:font-semibold x:items-center x:gap-2 x:p-4 x:text-gray-700 x:hover:text-gray-900 x:after:content-[&quot;→&quot;] x:after:transition-transform x:after:duration-75 x:group-hover:after:translate-x-0.5 x:group-focus:after:translate-x-0.5 x:dark:text-neutral-200 x:dark:hover:text-neutral-50" title="Managing flows in AIDA"><span class="_truncate">Managing flows in AIDA</span></span></a><a href="/integrations/workspace" class="x:group x:focus-visible:nextra-focus nextra-card x:flex x:flex-col x:justify-start x:overflow-hidden x:rounded-lg x:border x:border-gray-200 x:text-current x:no-underline x:dark:shadow-none x:hover:shadow-gray-100 x:dark:hover:shadow-none x:shadow-gray-100 x:active:shadow-sm x:active:shadow-gray-200 x:transition-all x:duration-200 x:hover:border-gray-300 x:bg-transparent x:shadow-sm x:dark:border-neutral-800 x:hover:bg-slate-50 x:hover:shadow-md x:dark:hover:border-neutral-700 x:dark:hover:bg-neutral-900"><span class="x:flex x:font-semibold x:items-center x:gap-2 x:p-4 x:text-gray-700 x:hover:text-gray-900 x:after:content-[&quot;→&quot;] x:after:transition-transform x:after:duration-75 x:group-hover:after:translate-x-0.5 x:group-focus:after:translate-x-0.5 x:dark:text-neutral-200 x:dark:hover:text-neutral-50" title="Working in the flow workspace"><span class="_truncate">Working in the flow workspace</span></span></a><a href="/integrations/ai-agents" class="x:group x:focus-visible:nextra-focus nextra-card x:flex x:flex-col x:justify-start x:overflow-hidden x:rounded-lg x:border x:border-gray-200 x:text-current x:no-underline x:dark:shadow-none x:hover:shadow-gray-100 x:dark:hover:shadow-none x:shadow-gray-100 x:active:shadow-sm x:active:shadow-gray-200 x:transition-all x:duration-200 x:hover:border-gray-300 x:bg-transparent x:shadow-sm x:dark:border-neutral-800 x:hover:bg-slate-50 x:hover:shadow-md x:dark:hover:border-neutral-700 x:dark:hover:bg-neutral-900"><span class="x:flex x:font-semibold x:items-center x:gap-2 x:p-4 x:text-gray-700 x:hover:text-gray-900 x:after:content-[&quot;→&quot;] x:after:transition-transform x:after:duration-75 x:group-hover:after:translate-x-0.5 x:group-focus:after:translate-x-0.5 x:dark:text-neutral-200 x:dark:hover:text-neutral-50" title="AI and agent nodes"><span class="_truncate">AI and agent nodes</span></span></a><a href="/integrations/conversation-nodes" class="x:group x:focus-visible:nextra-focus nextra-card x:flex x:flex-col x:justify-start x:overflow-hidden x:rounded-lg x:border x:border-gray-200 x:text-current x:no-underline x:dark:shadow-none x:hover:shadow-gray-100 x:dark:hover:shadow-none x:shadow-gray-100 x:active:shadow-sm x:active:shadow-gray-200 x:transition-all x:duration-200 x:hover:border-gray-300 x:bg-transparent x:shadow-sm x:dark:border-neutral-800 x:hover:bg-slate-50 x:hover:shadow-md x:dark:hover:border-neutral-700 x:dark:hover:bg-neutral-900"><span class="x:flex x:font-semibold x:items-center x:gap-2 x:p-4 x:text-gray-700 x:hover:text-gray-900 x:after:content-[&quot;→&quot;] x:after:transition-transform x:after:duration-75 x:group-hover:after:translate-x-0.5 x:group-focus:after:translate-x-0.5 x:dark:text-neutral-200 x:dark:hover:text-neutral-50" title="Conversation nodes"><span class="_truncate">Conversation nodes</span></span></a><a href="/integrations/logic-dev" class="x:group x:focus-visible:nextra-focus nextra-card x:flex x:flex-col x:justify-start x:overflow-hidden x:rounded-lg x:border x:border-gray-200 x:text-current x:no-underline x:dark:shadow-none x:hover:shadow-gray-100 x:dark:hover:shadow-none x:shadow-gray-100 x:active:shadow-sm x:active:shadow-gray-200 x:transition-all x:duration-200 x:hover:border-gray-300 x:bg-transparent x:shadow-sm x:dark:border-neutral-800 x:hover:bg-slate-50 x:hover:shadow-md x:dark:hover:border-neutral-700 x:dark:hover:bg-neutral-900"><span class="x:flex x:font-semibold x:items-center x:gap-2 x:p-4 x:text-gray-700 x:hover:text-gray-900 x:after:content-[&quot;→&quot;] x:after:transition-transform x:after:duration-75 x:group-hover:after:translate-x-0.5 x:group-focus:after:translate-x-0.5 x:dark:text-neutral-200 x:dark:hover:text-neutral-50" title="Start, logic, and dev nodes"><span class="_truncate">Start, logic, and dev nodes</span></span></a><a href="/integrations/data-tools" class="x:group x:focus-visible:nextra-focus nextra-card x:flex x:flex-col x:justify-start x:overflow-hidden x:rounded-lg x:border x:border-gray-200 x:text-current x:no-underline x:dark:shadow-none x:hover:shadow-gray-100 x:dark:hover:shadow-none x:shadow-gray-100 x:active:shadow-sm x:active:shadow-gray-200 x:transition-all x:duration-200 x:hover:border-gray-300 x:bg-transparent x:shadow-sm x:dark:border-neutral-800 x:hover:bg-slate-50 x:hover:shadow-md x:dark:hover:border-neutral-700 x:dark:hover:bg-neutral-900"><span class="x:flex x:font-semibold x:items-center x:gap-2 x:p-4 x:text-gray-700 x:hover:text-gray-900 x:after:content-[&quot;→&quot;] x:after:transition-transform x:after:duration-75 x:group-hover:after:translate-x-0.5 x:group-focus:after:translate-x-0.5 x:dark:text-neutral-200 x:dark:hover:text-neutral-50" title="Data and tool integrations"><span class="_truncate">Data and tool integrations</span></span></a>
 
-<Callout type="info">
-  **Note:** [Channels](/channels) are where your bot *talks* to users (web, voice, WhatsApp). Integrations — this section — are how your bot *connects to external systems* through flows. If you're looking for user-facing channel setup, start in the Channels section.
+<Callout>
+**Note:** [Channels](/channels) are where your bot *talks* to users (web, voice, WhatsApp). Integrations — this section — are how your bot *connects to external systems* through flows. If you’re looking for user-facing channel setup, start in the Channels section.
 </Callout>
 
 ## How to open the Flows page
 
 You can open the Flows listing page two ways:
 
-1. From the **Bot Selection** page, click **Flows**.
-2. From the top navigation, open the **Mega Menu** and click **Flows**.
+1.  From the **Bot Selection** page, click **Flows**.
+2.  From the top navigation, open the **Mega Menu** and click **Flows**.
 
-If you're using the modern agent-based path, you normally won't open a specific flow by its route ID — the agent launches the flow through its tool configuration. For legacy intent-based bots, you can still jump to a specific flow by pasting its route ID into **Intent → Response → Action**.
+If you’re using the modern agent-based path, you normally won’t open a specific flow by its route ID — the agent launches the flow through its tool configuration. For legacy intent-based bots, you can still jump to a specific flow by pasting its route ID into **Intent → Response → Action**.
 
 ## Related articles
 

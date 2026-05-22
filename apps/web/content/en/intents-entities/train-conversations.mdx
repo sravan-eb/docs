@@ -1,6 +1,6 @@
 ---
-title: Train Conversations
-description: Review what users have asked your bot and improve intent accuracy over time.
+title: "Train Conversations (Legacy)"
+description: "<Callout type='warning'> **Deprecated training loop.** Train Conversations is the accuracy loop for the legacy classifier — which is being **phased out by end of 2026**."
 ---
 
 import { Callout } from 'nextra/components'
@@ -8,10 +8,10 @@ import { Callout } from 'nextra/components'
 # Train Conversations (Legacy)
 
 <Callout type="warning">
-  **Being phased out by end of 2026.** Train Conversations is for legacy intent-based bots. Agents improve through prompt iteration and tool refinement rather than trigger validation — see [Agent Configuration → Prompts](/bot-settings/agent-configuration#prompts).
+**Deprecated training loop.** Train Conversations is the accuracy loop for the legacy classifier — which is being **phased out by end of 2026**. Agents don't require training; they generalize from the system prompt. See [Creating Your First Agent](/getting-started/first-bot). This page is for teams maintaining intent-based bots.
 </Callout>
 
-The Training page is where you improve your bot after it goes live. It shows every conversation that's happened — what the user said, how the bot classified it, and what response was returned. You can validate correct classifications, fix wrong ones, or ignore noise.
+The Training page is where you improve your bot after it goes live. It shows every conversation that’s happened — what the user said, how the bot classified it, and what response was returned. You can validate correct classifications, fix wrong ones, or ignore noise.
 
 Access it by clicking **Train conversation** in the side menu.
 
@@ -20,7 +20,7 @@ Access it by clicking **Train conversation** in the side menu.
 The session list has three primary filters:
 
 | Filter | Shows |
-|---|---|
+|----|----|
 | **Real conversations** *(default)* | Conversations from the live Go-Live URL only |
 | **All chats** | Go-Live conversations + internal chat-window test conversations |
 | **Unhandled requests** | Queries that matched the `default_fallback` intent |
@@ -39,15 +39,15 @@ Additional filters let you narrow by:
 
 ## Unhandled requests
 
-When AIDA can't match a user query to any intent, it falls back to `default_fallback` and logs the message here. Reviewing unhandled requests is the fastest way to spot gaps in your intent coverage.
+When AIDA can’t match a user query to any intent, it falls back to `default_fallback` and logs the message here. Reviewing unhandled requests is the fastest way to spot gaps in your intent coverage.
 
 **To fix unhandled requests:**
 
-1. Filter to **Unhandled requests**.
-2. For each query, choose an action:
-   - **Validate** — the bot's assigned intent was correct (for cases where you want to confirm even a fallback was the right call).
-   - **Configure** — assign the query to the correct intent, then **Save**. The query is added as a trigger to that intent.
-   - **Ignore** — skip without taking action.
+1.  Filter to **Unhandled requests**.
+2.  For each query, choose an action:
+    - **Validate** — the bot’s assigned intent was correct (for cases where you want to confirm even a fallback was the right call).
+    - **Configure** — assign the query to the correct intent, then **Save**. The query is added as a trigger to that intent.
+    - **Ignore** — skip without taking action.
 
 ## Validate, Configure, Ignore
 
@@ -55,14 +55,14 @@ Every bot response in every session can be actioned in one of three ways:
 
 - **Validate** — the response came from the correct intent. The session is marked Trained/Validated.
 - **Configure** — the intent was wrong. Pick the correct intent from the dropdown, click **Save**, and the response is added to that intent with a training-page source icon.
-- **Ignore** — skip without training. Useful for noise, test queries, or messages that genuinely don't need an intent.
+- **Ignore** — skip without training. Useful for noise, test queries, or messages that genuinely don’t need an intent.
 
 ## Training status
 
-A session's status reflects how much of it has been actioned:
+A session’s status reflects how much of it has been actioned:
 
 | Status | Meaning |
-|---|---|
+|----|----|
 | **Trained** | Every query in the session has been validated, configured, or ignored |
 | **Incomplete** | Some queries actioned, others still pending |
 | **Not trained** | No queries in the session have been actioned |
@@ -74,8 +74,8 @@ Two metrics track your training progress:
 - **Trained queries** = Validated + Configured count
 - **Intent accuracy %** = Validated ÷ (Validated + Configured) × 100
 
-<Callout>
-  **Ignored queries don't count** toward trained queries or intent accuracy. Only validated and configured queries move the metric.
+<Callout type="info">
+**Ignored queries don’t count** toward trained queries or intent accuracy. Only validated and configured queries move the metric.
 </Callout>
 
 ## Exporting training logs

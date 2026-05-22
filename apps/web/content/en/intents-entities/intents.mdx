@@ -1,44 +1,40 @@
 ---
-title: Intents
-description: How to create, edit, and organize intents in AIDA.
+title: "Intents (Legacy)"
+description: "<Callout type='warning'> **Deprecated — use agents instead.** Intents are part of the legacy bot model and will be **phased out by end of 2026**."
 ---
 
-import { Callout, Steps } from 'nextra/components'
+import { Callout } from 'nextra/components'
 
 # Intents (Legacy)
 
 <Callout type="warning">
-  **Being phased out by end of 2026.** Intents are deprecated — all new bots should use [Agents with tool calling](/getting-started/first-bot) instead. This page remains for teams maintaining existing intent-based bots.
+**Deprecated — use agents instead.** Intents are part of the legacy bot model and will be **phased out by end of 2026**. New bots should be built as **agents with tool calling** — see [Creating Your First Agent](/getting-started/first-bot). This page is here only for teams maintaining bots built before the agent model existed. For an overview of the migration path, see [Intents & Entities (Legacy)](/intents-entities#migration-path-how-to-move-an-intent-based-bot-to-an-agent).
 </Callout>
 
-An **intent** is the goal behind what a user says. "I want to open a new account" and "How do I sign up?" are different phrasings of the same intent.
+An **intent** is the goal behind what a user says. “I want to open a new account” and “How do I sign up?” are different phrasings of the same intent.
 
 When AIDA creates a bot, a few system intents are added automatically (for example `default_welcome`, `default_fallback`, and `default_consecutive_fallback`). These can be edited but **cannot be deleted**.
 
 ## Creating an intent
 
-<Steps>
+1. **Open the Intents page.**
 
-### Open the Intents page
+    Click **Intents** in the side menu. You’ll see any existing intents in the list.
 
-Click **Intents** in the side menu. You'll see any existing intents in the list.
+2. **Add a new intent.**
 
-### Add a new intent
+    Click **[Add]**, enter a descriptive intent name, and click **[Save]**.
 
-Click **[Add]**, enter a descriptive intent name, and click **[Save]**.
+3. **Add triggers.**
 
-### Add triggers
+    Open the intent and add example user phrases in the Triggers section. See [Triggers & Parameters](/intents-entities/triggers-parameters).
 
-Open the intent and add example user phrases in the Triggers section. See [Triggers & Parameters](/intents-entities/triggers-parameters).
+4. **Configure a response.**
 
-### Configure a response
+    Switch to the Response tab and add the reply your bot should give. See Responses.
 
-Switch to the Response tab and add the reply your bot should give. See [Responses](#responses).
-
-</Steps>
-
-<Callout>
-  Name intents after the user's goal, not the bot's action. `AccountOpening` is clearer than `ShowSignupForm`.
+<Callout type="info">
+Name intents after the user’s goal, not the bot’s action. `AccountOpening` is clearer than `ShowSignupForm`.
 </Callout>
 
 ## Editing and deleting
@@ -51,12 +47,12 @@ System-defined default intents and default events can be edited but cannot be de
 
 A bot for a retail bank might include intents like:
 
-| Intent | Purpose |
-|---|---|
-| `AccountOpening` | Guide user through opening a new account |
-| `CreditCardQueries` | Answer questions about credit cards |
-| `LoanInformation` | Share information about loan products |
-| `AccountClosure` | Handle requests to close an account |
+| Intent              | Purpose                                  |
+|---------------------|------------------------------------------|
+| `AccountOpening`    | Guide user through opening a new account |
+| `CreditCardQueries` | Answer questions about credit cards      |
+| `LoanInformation`   | Share information about loan products    |
+| `AccountClosure`    | Handle requests to close an account      |
 
 ## Responses
 
@@ -70,13 +66,13 @@ Each intent has a configured response. A response can include:
 
 Responses can be configured per channel:
 
-| Channel | Supports |
-|---|---|
-| Generic | Action, reply, picture, gallery card, suggestions |
+| Channel  | Supports                                                |
+|----------|---------------------------------------------------------|
+| Generic  | Action, reply, picture, gallery card, suggestions       |
 | WhatsApp | Action, reply, picture, suggestions *(no gallery card)* |
-| Voice | Action, reply only |
-| URL | Key + URL path + full response options |
-| Custom | Key + full response options |
+| Voice    | Action, reply only                                      |
+| URL      | Key + URL path + full response options                  |
+| Custom   | Key + full response options                             |
 
 Only **Custom** and **URL** channels support repetition; the others are single-select. Generic auto-adapts based on where the bot is deployed.
 
@@ -89,10 +85,10 @@ Actions let an intent trigger something beyond a text reply:
 - **Flows** — run an AIDA flow (same route ID pattern)
 - **Others** — standard bot actions like `speakToAgent` or `lead_contact_details`
 
-For Blitzico and Flows, you can copy a route ID from another bot and click **[Verify]** to validate it — a valid ID turns the button into **"Redirect to Blitz"** or **"Redirect to Flow"**.
+For Blitzico and Flows, you can copy a route ID from another bot and click **[Verify]** to validate it — a valid ID turns the button into **“Redirect to Blitz”** or **“Redirect to Flow”**.
 
 <Callout type="warning">
-  Route IDs must come from the **same instance** as your destination. Pasting an ID from a different instance shows "Not a valid blitzico action".
+Route IDs must come from the **same instance** as your destination. Pasting an ID from a different instance shows “Not a valid blitzico action”.
 </Callout>
 
 ## Context: linking intents together
@@ -119,9 +115,9 @@ Pre-built intents are ready-made intents with triggers and entities you can appl
 
 ### Add pre-built intents to an existing bot
 
-1. Go to the **Intents** page.
-2. Click the dropdown next to **[Add]** → **[Add pre-built intents]**.
-3. Click **[Add]** next to each pre-built intent you want.
-4. Click **[Proceed]**.
-5. Enter any required reference values → **[Proceed]**.
-6. Click **Go to intents page** to confirm.
+1.  Go to the **Intents** page.
+2.  Click the dropdown next to **[Add]** → **[Add pre-built intents]**.
+3.  Click **[Add]** next to each pre-built intent you want.
+4.  Click **[Proceed]**.
+5.  Enter any required reference values → **[Proceed]**.
+6.  Click **Go to intents page** to confirm.

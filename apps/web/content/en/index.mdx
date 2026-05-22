@@ -3,6 +3,8 @@ title: Welcome to AIDA Help Center
 description: Find answers, guides, and troubleshooting for AIDA – Artificial Intelligence Digital Assistance.
 ---
 
+import { Callout } from 'nextra/components'
+
 <div className="aida-landing">
 
 <div className="aida-hero">
@@ -14,53 +16,62 @@ description: Find answers, guides, and troubleshooting for AIDA – Artificial I
   </div>
 </div>
 
+<Callout type="warning">
+**Heads up — intents and entities are deprecated.** New bots should be built as **agents with tool calling**, not as intent collections. The legacy intent stack continues to work but will be **phased out by end of 2026**. If you're starting fresh, jump to [Creating Your First Agent](/getting-started/first-bot). If you're maintaining an existing intent bot, see [Intents & Entities (Legacy)](/intents-entities).
+</Callout>
+
 <h2 className="aida-section-title">Browse by topic</h2>
 
 <div className="aida-card-grid">
   <a className="aida-card" href="/getting-started">
     <span className="aida-card-icon">🚀</span>
     <div className="aida-card-title">Getting Started</div>
-    <div className="aida-card-desc">Build your first agent in 3 steps with the new wizard.</div>
+    <div className="aida-card-desc">Sign in, build your first agent in 3 steps, take a tour of the home screen.</div>
   </a>
   <a className="aida-card" href="/bot-settings/agent-configuration">
     <span className="aida-card-icon">🤖</span>
     <div className="aida-card-title">Agent Configuration</div>
-    <div className="aida-card-desc">Prompts, model, tools, voice, and language — all in one place.</div>
+    <div className="aida-card-desc">Prompts, model, tools, voice, and language — everything you can tune on an agent.</div>
   </a>
   <a className="aida-card" href="/integrations">
     <span className="aida-card-icon">🔌</span>
     <div className="aida-card-title">Integrations (Flows)</div>
-    <div className="aida-card-desc">Connect agents to APIs, databases, and AI tools.</div>
+    <div className="aida-card-desc">Visual workflows for multi-step automation — API calls, DB lookups, handoffs.</div>
   </a>
   <a className="aida-card" href="/channels">
     <span className="aida-card-icon">📡</span>
     <div className="aida-card-title">Channels</div>
-    <div className="aida-card-desc">Publish your agent on the web, voice, or WhatsApp.</div>
+    <div className="aida-card-desc">Publish on web chat, WhatsApp, voice, Genesys, Salesforce, or Zendesk.</div>
   </a>
   <a className="aida-card" href="/analytics">
     <span className="aida-card-icon">📊</span>
     <div className="aida-card-title">Analytics</div>
-    <div className="aida-card-desc">Measure conversations, feedback, and performance.</div>
+    <div className="aida-card-desc">Conversation volume, feedback, agent handoffs, latency, token cost.</div>
+  </a>
+  <a className="aida-card" href="/alerts-monitoring">
+    <span className="aida-card-icon">🔔</span>
+    <div className="aida-card-title">Alerts & Monitoring</div>
+    <div className="aida-card-desc">Quota tracking, anomaly alerts, monthly summaries, per-agent token usage.</div>
   </a>
   <a className="aida-card" href="/account-admin">
     <span className="aida-card-icon">👥</span>
     <div className="aida-card-title">Account & Admin</div>
-    <div className="aida-card-desc">Profile, users, roles, team settings, and migrations.</div>
+    <div className="aida-card-desc">Profile, team settings, inviting teammates, moving bots between environments.</div>
   </a>
   <a className="aida-card" href="/troubleshooting">
     <span className="aida-card-icon">🔧</span>
     <div className="aida-card-title">Troubleshooting</div>
-    <div className="aida-card-desc">Fixes for login, agent quality, and integrations.</div>
+    <div className="aida-card-desc">Fixes for sign-in problems, integration errors, voice call quality.</div>
   </a>
   <a className="aida-card" href="/faq">
     <span className="aida-card-icon">❓</span>
     <div className="aida-card-title">FAQ</div>
-    <div className="aida-card-desc">Quick answers to the most common questions.</div>
+    <div className="aida-card-desc">Quick answers to the questions we hear most.</div>
   </a>
   <a className="aida-card" href="/intents-entities">
     <span className="aida-card-icon">🧠</span>
     <div className="aida-card-title">Intents & Entities (Legacy)</div>
-    <div className="aida-card-desc">Legacy docs for existing intent-based bots. Deprecated end of 2026.</div>
+    <div className="aida-card-desc">Reference for existing intent-based bots. Deprecated end of 2026.</div>
   </a>
 </div>
 
@@ -68,17 +79,18 @@ description: Find answers, guides, and troubleshooting for AIDA – Artificial I
   <h3>Popular articles</h3>
   <ul>
     <li><a href="/getting-started/first-bot">Creating your first agent — the 3-step wizard</a></li>
-    <li><a href="/bot-settings/agent-configuration">Agent Configuration reference (Prompts, Model, Tools, Voice, Language)</a></li>
+    <li><a href="/bot-settings/agent-configuration">Tuning prompts, model, and tools</a></li>
+    <li><a href="/integrations/data-tools">Add a knowledge base or API to your agent</a></li>
+    <li><a href="/channels">Publish your agent to web, WhatsApp, or voice</a></li>
     <li><a href="/account-admin/users-permissions">Invite team members and assign roles</a></li>
-    <li><a href="/channels/salesforce">Embed your agent on a website</a></li>
-    <li><a href="/integrations/ai-agents">Add tools to your agent</a></li>
+    <li><a href="/alerts-monitoring/alerts">Get alerted when conversations spike or quota nears</a></li>
     <li><a href="/troubleshooting/login-issues">Locked out of your account? Start here</a></li>
   </ul>
 </div>
 
 <div className="aida-contact-cta">
   <p>Can't find what you need?</p>
-  <small>Reach out to your AIDA administrator or contact EnterpriseBot support.</small>
+  <small>Reach out to your AIDA administrator or contact Enterprise Bot support.</small>
 </div>
 
 </div>

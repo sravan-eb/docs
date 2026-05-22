@@ -1,0 +1,108 @@
+---
+title: "Alerts"
+description: "An **alert** is the rule that connects a [metric](/alerts-monitoring/metrics) to an [email template](/alerts-monitoring/email-templates) and decides when notifications fire."
+---
+
+import { Callout } from 'nextra/components'
+
+# Alerts
+
+An **alert** is the rule that connects a [metric](/alerts-monitoring/metrics) to an [email template](/alerts-monitoring/email-templates) and decides when notifications fire. Pulse supports four alert types, each with its own evaluation logic and cadence.
+
+## The four alert types
+
+| Type | Fires when… | Evaluation cadence | Best for |
+|---|---|---|---|
+| **Quota threshold** | Usage crosses a percentage of the quota | Every 5 minutes | "Tell me when we hit 80% of monthly conversations" |
+| **Trend** | Usage spikes or drops compared to the prior period | Daily at 00:10 | "Tell me if conversations doubled overnight" |
+| **Contract** | A configured calendar date arrives | Daily | "Tell me a month before the contract ends" |
+| **Summary** | A cycle (week or month) ends | Daily at 02:00 | "Email me a monthly usage digest on the 1st" |
+
+Each type can fire **multiple times** if it stays in the "should fire" state across evaluations — but Pulse de-duplicates based on the last-triggered timestamp, so you won't get the same alert every 5 minutes.
+
+## Quota threshold alerts
+
+A quota threshold alert fires once per cycle when a metric reaches a threshold of its quota.
+
+1. Open **Alerts → + Create Alert**.
+
+2. Fill in:
+
+    - **Alert name** — e.g., `Acme — 80% conversations used`.
+    - **Alert type** — `Quota threshold`.
+    - **Metric** — pick one or more existing metrics (multi-select).
+    - **Threshold value** — the trip point.
+    - **Threshold type** — `count` (absolute number, e.g. 40000) or `percent` (e.g. 80 for 80%).
+    - **Email template** — pick a template of type `quotaThreshold`. See [Email Templates](/alerts-monitoring/email-templates).
+    - **Recipients** — one or more email addresses.
+    - **Timezone** — used for the cycle boundary; defaults to the metric's timezone.
+
+3. Click **Save**.
+
+The alert is now active. Pulse will check every 5 minutes whether each linked metric has crossed the threshold within the current cycle. When it does, the recipients get an email — once per cycle. A new cycle starts at the next quota boundary.
+
+<Callout type="info">
+Stack multiple quota alerts on the same metric — one at 80%, one at 100% — so you can warn the team early and only escalate when truly maxed out.
+</Callout>
+
+## Trend alerts
+
+A trend alert fires once per day when the previous day's usage differs from the day before by more than the threshold.
+
+The alert form is similar, plus:
+
+- **Trend type** — `daily`, `weekly`, or `monthly`. Controls the comparison window.
+- **Trend direction** — `increasing`, `decreasing`, or `both`. Filters which way of moving counts.
+- **Threshold value** — the change magnitude that trips the alert.
+- **Threshold type** — `count` (absolute change) or `percent` (relative change).
+
+Pulse evaluates trend alerts daily at **00:10** in your timezone. It compares yesterday's usage to the period before — for daily, that's the day before; for weekly, the prior 7 days; for monthly, the prior 30 days.
+
+Email variables for trend templates include `{current_value}`, `{previous_value}`, `{spike_value}` (absolute change), `{spike_percentage}` (relative change), and `{trend}` (`increasing` / `decreasing` / `stable`).
+
+## Contract expiry alerts
+
+A contract alert fires once, on a calendar date, to remind you that a contract is winding down.
+
+The alert form adds:
+
+- **Notify months before** *(optional)* — fires this many months before the metric's `contractEndDate`.
+- **Notify weeks before** *(optional)* — fires this many weeks before the metric's `contractEndDate`.
+
+Either field works on its own; if you set both, Pulse fires at whichever date is later (i.e., the earlier reminder).
+
+Pulse evaluates contract alerts daily and fires exactly once. Recipients get an email with the contract end date and the metric name.
+
+<Callout>
+Contract alerts read `contractEndDate` from the linked metric, not from the alert itself. Update the metric's contract dates first; the alert will pick the new value up on the next evaluation.
+</Callout>
+
+## Summary alerts
+
+A summary alert sends a periodic digest of all linked metrics — current cycle's usage, percentage of quota consumed, and cycle dates.
+
+The alert form adds:
+
+- **Summary cycle** — `monthly` (default) or `weekly`.
+
+Pulse evaluates summary alerts daily at **02:00** in your timezone. On the day after a cycle closes, the summary fires once with last cycle's data. The email body uses a `{metrics_table}` placeholder that expands into an HTML table with one row per linked metric.
+
+Use a summary alert for executive reports — pick a handful of headline metrics, point the alert at your stakeholders, and let the cadence drive your monthly review.
+
+## Editing or disabling an alert
+
+From the Alerts tab, use the row menu:
+
+- **Edit** — re-opens the alert form.
+- **Disable** — flips the alert's `enabled` flag off. The alert stays in the system but stops firing.
+- **Delete** — removes the alert entirely. History is retained.
+
+<Callout type="info">
+Disable rather than delete when troubleshooting — that way the configuration is preserved and you can re-enable in one click after fixing the root cause.
+</Callout>
+
+## Related articles
+
+- [Customizing alert emails](/alerts-monitoring/email-templates)
+- [Reviewing alert history](/alerts-monitoring/alert-history)
+- [Configuring metrics](/alerts-monitoring/metrics)

@@ -1,9 +1,9 @@
 ---
-title: Login & Account Setup
-description: How to log in, sign up, reset your password, and manage your AIDA account.
+title: "Login & Account Setup"
+description: "Sign in to AIDA for the first time, set up two-factor authentication, join your team, and recover from common sign-in problems."
 ---
 
-import { Callout, Steps } from 'nextra/components'
+import { Callout } from 'nextra/components'
 
 # Login & Account Setup
 
@@ -11,48 +11,42 @@ import { Callout, Steps } from 'nextra/components'
 
 To access AIDA, navigate to your AIDA instance URL and log in with your credentials.
 
-<Steps>
+1. **Enter your email address.**
 
-### Enter your email address
+    On the Login screen, enter your **Email** and click **Next**.
 
-On the Login screen, enter your **Email** and click **Next**.
+    You can also sign in using Single Sign-On (SSO):
 
-You can also sign in using Single Sign-On (SSO):
-- **Gmail** (Google)
-- **Microsoft**
-- **Okta**
+    - **Gmail** (Google)
+    - **Microsoft**
+    - **Okta**
 
-### Enter your password
+2. **Enter your password.**
 
-On the next screen, enter your password to complete sign-in.
-
-</Steps>
+    On the next screen, enter your password to complete sign-in.
 
 ## Forgot Password
 
-If you've forgotten your password:
+If you’ve forgotten your password:
 
-<Steps>
+1. **Click Forgot Password.**
 
-### Click Forgot Password
+    On the Login screen, click the **[Forgot Password]** link.
 
-On the Login screen, click the **[Forgot Password]** link.
+2. **Enter your registered email.**
 
-### Enter your registered email
+    Type your registered email address and submit the form. You will receive an email with a password reset link.
 
-Type your registered email address and submit the form. You will receive an email with a password reset link.
+3. **Set your new password.**
 
-### Set your new password
-
-Click the link in the email and set a new password. Once changed, you will receive a confirmation email.
-
-</Steps>
+    Click the link in the email and set a new password. Once changed, you will receive a confirmation email.
 
 ## Account Lockout
 
 AIDA enforces security measures for failed login attempts. Lockout settings are applied globally across all teams.
 
 **Default values:**
+
 - **Attempts:** 5 invalid attempts before lockout
 - **Lockout duration:** 30 minutes
 - **Minimum time between attempts:** 60 seconds
@@ -63,25 +57,21 @@ After exceeding the allowed attempts, your account will be locked and a message 
 
 New Team Owners can create an account directly from the Login screen.
 
-<Steps>
+1. **Start signup.**
 
-### Start signup
+    Click the **Signup** button on the Login screen.
 
-Click the **Signup** button on the Login screen.
+2. **Enter your details.**
 
-### Enter your details
+    Fill in your **Email**, **First name**, and **Last name**, then click **Create my account**.
 
-Fill in your **Email**, **First name**, and **Last name**, then click **Create my account**.
+3. **Set a password.**
 
-### Set a password
+    Create a strong password and click **Next**.
 
-Create a strong password and click **Next**.
+4. **Set up your team.**
 
-### Set up your team
-
-Enter your **Team name**, **Organization name**, and **Designation**, then click **Submit**.
-
-</Steps>
+    Enter your **Team name**, **Organization name**, and **Designation**, then click **Submit**.
 
 After submitting, you will receive a confirmation email. Once approved, click the **Login** button in the email to access AIDA. The signed-up user is automatically granted the **Team Owner** role.
 
@@ -89,52 +79,45 @@ After submitting, you will receive a confirmation email. Once approved, click th
 
 If you are a member of multiple teams, you will be directed to a **Team Selection** page after login. This page displays all your teams as cards showing the team name, ID, and a copy option.
 
-- Click any team card to enter that team's workspace.
+- Click any team card to enter that team’s workspace.
 - Use the search field to find a team by name.
 
 ## Creating a New Team
 
 Any registered AIDA user can create a new team.
 
-<Steps>
+1. **Go to team selection.**
 
-### Go to team selection
+    After logging in, you will be directed to the Team Selection page.
 
-After logging in, you will be directed to the Team Selection page.
+2. **Click Create.**
 
-### Click Create
+    Click the **Create** button on the Team Selection page.
 
-Click the **Create** button on the Team Selection page.
+3. **Enter team details.**
 
-### Enter team details
-
-Enter the **Team name** and **Organization name**, then click **Submit**.
-
-</Steps>
+    Enter the **Team name** and **Organization name**, then click **Submit**.
 
 You will be automatically logged into the new team and redirected to the **Create Bot** page. You are the **Team Owner** of any team you create.
 
-<Callout>
+<Callout type="info">
 **Multi-team notes:**
-1. Actions such as revoking, deactivating, and deleting users are team-specific.
-2. Two-factor authentication (2FA) is not team-specific — it applies globally to your account.
-3. When a session expires and you re-login, you will be directed back to the team you were last in.
+
+1.  Actions such as revoking, deactivating, and deleting users are team-specific.
+2.  Two-factor authentication (2FA) is not team-specific — it applies globally to your account.
+3.  When a session expires and you re-login, you will be directed back to the team you were last in.
 </Callout>
 
 ## Logging Out
 
-<Steps>
+1. **Open the profile dropdown.**
 
-### Open the profile dropdown
+    Click the **profile icon** in the top-right header.
 
-Click the **profile icon** in the top-right header.
+2. **Click Logout.**
 
-### Click Logout
+    Select **Logout** from the dropdown.
 
-Select **Logout** from the dropdown.
+3. **Confirm logout.**
 
-### Confirm logout
-
-A confirmation prompt will appear warning that unsaved changes will be lost. Click **Confirm** to log out, or close the dialog to return to the app.
-
-</Steps>
+    A confirmation prompt will appear warning that unsaved changes will be lost. Click **Confirm** to log out, or close the dialog to return to the app.

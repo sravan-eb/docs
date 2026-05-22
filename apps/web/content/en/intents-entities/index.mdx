@@ -1,48 +1,94 @@
 ---
-title: Intents & Entities
-description: Teach your bot what users mean and the specific terms they use.
+title: "Intents & Entities (Legacy)"
+description: "<Callout type='warning'> **Don't build new bots this way.** **Intents, entities, gambits, parameters, and the surrounding training tooling are deprecated."
 ---
 
-import { Callout, Cards } from 'nextra/components'
+import { Callout } from 'nextra/components'
 
 # Intents & Entities (Legacy)
 
 <Callout type="warning">
-  **Being phased out by end of 2026.** Intents, triggers, and entities are deprecated. Existing bots continue to work, but all new bots should use the [Agentic AI model](/getting-started/first-bot). See [Agent Configuration](/bot-settings/agent-configuration) for the modern equivalent.
+**Don't build new bots this way.** **Intents, entities, gambits, parameters, and the surrounding training tooling are deprecated.** All new bots should be built as **agents with tool calling** — see [Creating Your First Agent](/getting-started/first-bot). This section is here only for teams maintaining bots built before the agent model existed. The entire legacy stack will be phased out by **end of 2026**.
 </Callout>
 
-Intents and entities are the legacy way AIDA understood what your users want.
+## Why we moved away from intents
 
-- **An intent** captures a user's goal — booking a flight, checking an account balance, escalating to an agent.
-- **An entity** captures the specific pieces of information inside a user's message — a city, a date, an amount.
+The intent-based approach worked well in 2018. Today it has three problems for the kinds of bots people want to build:
 
-The more intents and entities you define, the more reliably your bot will pick the right response.
+| The old way (intents) | The new way (agents) |
+|---|---|
+| Author dozens of intents, each with 50+ training phrases | Write one system prompt describing the agent's job |
+| Add entities for every variable piece you want to extract | The LLM extracts entities from context |
+| Train, evaluate, retrain — every time you change the wording | Edit the prompt; no retraining |
+| Each new question phrasing requires updating training data | Agents handle unseen phrasings out of the box |
+| Tool calling bolted on as "actions" inside intents | Tools are first-class — the agent decides which tool to call |
+| Multilingual = author every variant by hand | The LLM handles language naturally |
 
-<Cards>
-  <Cards.Card title="Intents" href="/intents-entities/intents" arrow />
-  <Cards.Card title="Triggers & Parameters" href="/intents-entities/triggers-parameters" arrow />
-  <Cards.Card title="Entities" href="/intents-entities/entities" arrow />
-  <Cards.Card title="DocBrain" href="/intents-entities/docbrain" arrow />
-  <Cards.Card title="Train Conversations" href="/intents-entities/train-conversations" arrow />
-  <Cards.Card title="Intent Explainer" href="/intents-entities/intent-explainer" arrow />
-</Cards>
+For most teams, agents cut the bot's maintenance load by 80–90% — and produce better answers.
 
-## How they work together
+## If you're starting a new project
 
-When a user sends a message, AIDA:
+**Stop and read [Creating Your First Agent](/getting-started/first-bot) instead.** It takes 10 minutes and the result will be more capable than what you'd get spending a week on intents.
 
-1. **Classifies** the message into the closest matching intent using the ML classifier and exact-match search.
-2. **Extracts** any entities referenced in the message.
-3. **Responds** with the reply configured for that intent, substituting entity values where needed.
+## If you're maintaining an existing intent-based bot
 
-If no intent matches, the message falls back to the Default Fallback intent and is logged under [Unhandled requests](/intents-entities/train-conversations#unhandled-requests).
+This section is your reference. Each page is gated by the same deprecation banner you see above so anyone landing on a sub-page knows the broader direction.
 
-## Where to start
+| Page | What it covers |
+|---|---|
+| [Intents](/intents-entities/intents) | The intent list, intent editor, responses, multi-language variants |
+| [Triggers & Parameters](/intents-entities/triggers-parameters) | Trigger patterns (gambits) and slot-filling parameters |
+| [Entities](/intents-entities/entities) | Entity types (keyword, regex, system, composite) and how the bot extracts them |
+| [DocBrain](/intents-entities/docbrain) | The knowledge-base retrieval layer — note that **DocBrain itself is NOT deprecated**, only its attachment to legacy intents |
+| [Train Conversations](/intents-entities/train-conversations) | Reviewing flagged conversations and feeding corrections back into training |
+| [Intent Explainer](/intents-entities/intent-explainer) | The debug tool for figuring out why the classifier picked the intent it did |
 
-If you're building a new bot, we recommend this order:
+## How an intent-based bot processes a message
 
-1. List the top 10–20 user goals your bot should handle → each becomes an **intent**.
-2. For each intent, write at least 50 example phrases users might use → these are **triggers**.
-3. Identify variable pieces in those phrases (names, dates, amounts) → define them as **entities**.
-4. Add **parameters** to collect information the bot needs before responding.
-5. Go live, then refine using the [Training page](/intents-entities/train-conversations).
+When a user sends a message to an intent-based bot, AIDA walks this sequence:
+
+1. **Skill match** — pre-built skills (small talk, fallback) get a first look. If one matches, it handles the turn.
+2. **Gambit match** — exact patterns (with wildcards) are evaluated. The first match wins.
+3. **Intent classification** — the trained classifier scores the message against every intent's training phrases. The top intent above the confidence threshold wins.
+4. **DocBrain fallback** *(if attached)* — if no intent matched and DocBrain is enabled, the retriever runs and the LLM composes an answer from the retrieved chunks.
+5. **Default fallback** — if nothing matches, the bot returns its fallback response.
+
+That order is fixed. You can disable individual layers but not reorder them.
+
+## Migration path: how to move an intent-based bot to an agent
+
+If you have an existing intent-based bot, here's a practical migration:
+
+1. **Write the agent's system prompt.** Translate your intent list into one paragraph: *"You're a customer-service agent for Acme. You help with order tracking, returns, and FAQs."* List the major categories.
+
+2. **Replace DocBrain attachments with a KB Tool.** If your bot uses DocBrain inside intents, you'll attach the same KB to the new agent as a [KB Tool](/integrations/data-tools#kb-tool) — same retrieval, no intent wrapping needed.
+
+3. **Replace flow actions with Flow Tools.** Any intent that ran a flow becomes a [Flow Tool](/integrations/data-tools) on the agent. The agent decides when to call it based on the tool's description.
+
+4. **Replace HTTP actions with HTTP Tools.** Same idea — the URL, method, and parameters move from inside the intent to a [HTTP Tool](/integrations/data-tools) attached to the agent.
+
+5. **Test side-by-side.** Run the new agent in the test console with the same questions you used to validate the old bot.
+
+6. **Switch the channel over.** When you're satisfied, repoint the channel (web widget, WhatsApp number, voice line) to the new agent. The old bot can be archived.
+
+Most teams complete this in a single day.
+
+<Callout type="info">
+**Migration help.** If you have a large intent set and aren't sure where to start, contact your Enterprise Bot account team. We have a migration template and can walk you through the first few intents.
+</Callout>
+
+## Where DocBrain fits
+
+A common confusion: **DocBrain itself is not deprecated.** It's the retrieval/RAG layer that powers knowledge-base answers. What's deprecated is *attaching DocBrain inside an intent* — that pattern goes away with intents.
+
+In the modern stack, the same DocBrain shows up as a **KB Tool** attached to an agent. Same retrieval engine, same indexing, different (better) wrapper. See [DocBrain](/intents-entities/docbrain) for the legacy attachment pattern and [Data & Tools → KB Tool](/integrations/data-tools#kb-tool) for the modern one.
+
+## What's next?
+
+| If you want to… | Go to |
+|---|---|
+| Build a new bot the modern way | [Creating Your First Agent](/getting-started/first-bot) |
+| Maintain an existing intent-based bot | Pick a page from the table above |
+| Migrate an intent-based bot to an agent | Follow the migration path above |
+| See how DocBrain works on the agent side | [Data & Tools → KB Tool](/integrations/data-tools#kb-tool) |
+| Talk to a human about a migration | Contact your Enterprise Bot account team |

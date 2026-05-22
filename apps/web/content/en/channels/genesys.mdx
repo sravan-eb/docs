@@ -1,9 +1,9 @@
 ---
-title: WhatsApp Channel
-description: How to integrate your AIDA bot with WhatsApp to handle customer conversations.
+title: "WhatsApp Channel"
+description: "AIDA supports WhatsApp as a messaging channel, letting your bot handle customer conversations on WhatsApp directly."
 ---
 
-import { Callout, Steps } from 'nextra/components'
+import { Callout } from 'nextra/components'
 
 # WhatsApp Channel
 
@@ -11,42 +11,38 @@ AIDA supports WhatsApp as a messaging channel, letting your bot handle customer 
 
 ## Setting Up WhatsApp Channel
 
-<Steps>
+1. **Open Go-Live.**
 
-### Open Go-Live
+    Click **Go Live** from the side menu bar.
 
-Click **Go Live** from the side menu bar.
+2. **Go to the WhatsApp tab.**
 
-### Go to the WhatsApp tab
+    Navigate to the **WhatsApp** section on the Go-Live page.
 
-Navigate to the **WhatsApp** section on the Go-Live page.
+3. **Generate a URL.**
 
-### Generate a URL
+    Click **[Generate URL]** to create your WhatsApp integration endpoint.
 
-Click **[Generate URL]** to create your WhatsApp integration endpoint.
+4. **Configure WhatsApp.**
 
-### Configure WhatsApp
-
-Click **[How to configure]** for the detailed configuration steps. Follow the instructions to connect your WhatsApp Business account to the generated AIDA endpoint.
-
-</Steps>
+    Click **[How to configure]** for the detailed configuration steps. Follow the instructions to connect your WhatsApp Business account to the generated AIDA endpoint.
 
 ## Enable / Disable WhatsApp
 
 The WhatsApp toggle on the Go-Live page lets you activate or deactivate the WhatsApp channel instantly.
 
 | State | Behavior |
-|---|---|
+|----|----|
 | **Toggle ON** | Bot handles all incoming WhatsApp messages normally |
 | **Toggle OFF (script generated)** | Ongoing sessions continue; users can still send agent requests until the session auto-closes. New messages receive an **offline message** |
 | **Toggle OFF (no script)** | Toggle is disabled; a notification is shown |
 
 <Callout type="warning">
-  The offline message is **editable** — click outside the field after editing and the message auto-saves.
+The offline message is **editable** — click outside the field after editing and the message auto-saves.
 </Callout>
 
-<Callout>
-  Interactions while WhatsApp is disabled are **not** included in training data. They are only counted under **Total Conversations** in Live Data and Analytics.
+<Callout type="info">
+Interactions while WhatsApp is disabled are **not** included in training data. They are only counted under **Total Conversations** in Live Data and Analytics.
 </Callout>
 
 ## Who Can Manage WhatsApp Channel

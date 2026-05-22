@@ -1,6 +1,6 @@
 ---
-title: Intent Explainer
-description: See why AIDA classified a user query into a specific intent — word by word.
+title: "Intent Explainer (Legacy)"
+description: "<Callout type='warning'> **Deprecated debug tool for the legacy classifier.** The Intent Explainer debugs the legacy intent classifier — which is being **phased out by end of 2026**."
 ---
 
 import { Callout } from 'nextra/components'
@@ -8,17 +8,17 @@ import { Callout } from 'nextra/components'
 # Intent Explainer (Legacy)
 
 <Callout type="warning">
-  **Being phased out by end of 2026.** Intent Explainer is a debugging tool for the legacy ML classifier. Agents explain themselves through their reasoning traces — no separate explainer needed. See [Agent Configuration](/bot-settings/agent-configuration).
+**Deprecated debug tool for the legacy classifier.** The Intent Explainer debugs the legacy intent classifier — which is being **phased out by end of 2026**. New bots should be built as **agents** with tool calling; agents don't have a discrete classifier to explain. See [Creating Your First Agent](/getting-started/first-bot). This page is for teams maintaining intent-based bots.
 </Callout>
 
-Intent Explainer is a debugging tool that reveals *why* the ML classifier matched a user query to a particular intent. It's the fastest way to diagnose classification problems and improve your training data.
+Intent Explainer is a debugging tool that reveals *why* the ML classifier matched a user query to a particular intent. It’s the fastest way to diagnose classification problems and improve your training data.
 
 ## Where to find it
 
 Open any intent page and look for the **chat bubble icon** in the bottom-right corner. Click it to open the testing chat window, then toggle **Intent Explainer** on.
 
-<Callout>
-  Intent Explainer is **only available for ML classification**. It does not work when [the Classifier](/bot-settings/classifier) is disabled, or for exact-match Elasticsearch triggers.
+<Callout type="info">
+Intent Explainer is **only available for ML classification**. It does not work when [the Classifier](/bot-settings/classifier) is disabled, or for exact-match Elasticsearch triggers.
 </Callout>
 
 ## Reading the output
@@ -26,17 +26,17 @@ Open any intent page and look for the **chat bubble icon** in the bottom-right c
 When you type a test query with Intent Explainer enabled, each word in the query is highlighted based on its impact on classification:
 
 | Highlight | Meaning |
-|---|---|
+|----|----|
 | **Green** | Positive impact — this word pushed the classifier toward the matched intent |
 | **Red** | Negative impact — this word pushed the classifier away from the matched intent |
 | **No highlight** | No significant impact |
-| **`[UNK]`** | Token the classifier didn't recognize |
+| **`[UNK]`** | Token the classifier didn’t recognize |
 
 Hover over any highlighted word to see the numerical **attribution score** for the top intent — how much that token influenced the decision.
 
 ## Entity resolution markers
 
-You'll also see special symbols in the explained output:
+You’ll also see special symbols in the explained output:
 
 - `~##~` marks where the classifier split the query for entity resolution
 - `~` marks a resolved entity value
@@ -49,8 +49,8 @@ Intent Explainer works great alongside the [Training page](/intents-entities/tra
 
 **A typical workflow:**
 
-1. Notice a query in Training that was classified into the wrong intent.
-2. Copy the user's message.
-3. Open the *correct* intent and paste the query into the Intent Explainer.
-4. Read the word-by-word attribution to see which words are misleading the classifier.
-5. Adjust your triggers — add clearer phrasings, remove confusing ones — until the explanation matches your expectation.
+1.  Notice a query in Training that was classified into the wrong intent.
+2.  Copy the user’s message.
+3.  Open the *correct* intent and paste the query into the Intent Explainer.
+4.  Read the word-by-word attribution to see which words are misleading the classifier.
+5.  Adjust your triggers — add clearer phrasings, remove confusing ones — until the explanation matches your expectation.

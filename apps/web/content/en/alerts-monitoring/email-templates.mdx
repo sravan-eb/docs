@@ -1,0 +1,99 @@
+---
+title: "Email Templates"
+description: "Email templates control what an alert email actually says."
+---
+
+import { Callout } from 'nextra/components'
+
+# Email Templates
+
+Email templates control what an alert email actually says. Pulse renders the subject and body, substituting `{variable}` placeholders with live values, and sends the result via your environment's email service.
+
+Each template is tied to one **alert type** so that the available variables match what the alert can produce.
+
+## Creating a template
+
+1. Open the **Email Templates** tab.
+
+2. Click **+ Create Template**.
+
+3. Fill in:
+
+    - **Template name** — e.g., `Quota 80% — Customer Success`.
+    - **Description** *(optional)* — what this template is for.
+    - **Alert type** — `quotaThreshold`, `trend`, `contract`, or `summary`. Variables differ per type (see below).
+    - **Subject** — the email subject line, with `{variable}` placeholders.
+    - **Body** — the HTML email body, with `{variable}` placeholders.
+    - **Default** *(optional)* — when checked, new alerts of this type default to this template.
+
+4. Click **Save**.
+
+The template is now selectable when you create or edit an alert of the matching type.
+
+## Available variables
+
+Pulse builds the variable set based on the alert type. Type the variable inside the subject or body in curly braces — for example, `Hi team, you've used {percentage} of your {metric_name} quota`.
+
+### Quota threshold
+
+| Variable | Value |
+|---|---|
+| `{metric_name}` | The metric's display name |
+| `{current_value}` | Current usage in the cycle |
+| `{quota}` | The quota limit |
+| `{percentage}` | Usage as a percent of quota |
+| `{threshold}` | The alert's threshold value |
+| `{cycle_start}` | Cycle start date (DD-MM-YYYY) |
+| `{cycle_end}` | Cycle end date (DD-MM-YYYY) |
+
+### Trend
+
+| Variable | Value |
+|---|---|
+| `{metric_name}` | The metric's display name |
+| `{current_value}` | Yesterday's usage |
+| `{previous_value}` | Day-before-yesterday's usage |
+| `{spike_value}` | Absolute change |
+| `{spike_percentage}` | Percentage change |
+| `{trend}` | `increasing`, `decreasing`, or `stable` |
+| `{date}` | Comparison date (DD-MM-YYYY) |
+
+### Contract
+
+| Variable | Value |
+|---|---|
+| `{metric_name}` | The linked metric's name, if a metric is attached |
+| `{contract_end_date}` | The contract end date |
+| `{alert_time}` | The date the alert was scheduled to fire |
+
+### Summary
+
+| Variable | Value |
+|---|---|
+| `{summary_period}` | Period description, e.g., `April 2026` |
+| `{cycle_start}` | Cycle start date |
+| `{cycle_end}` | Cycle end date |
+| `{metrics_table}` | HTML table with one row per linked metric — name, usage, quota, % consumed |
+
+<Callout type="info">
+`{metrics_table}` is HTML. Put it on its own line inside your body so the table renders cleanly.
+</Callout>
+
+## Editing and defaults
+
+- Templates can be edited any time; new emails use the latest version.
+- Marking a template as **Default** makes it the pre-selected option for new alerts of that type. Only one default per type per team is honored.
+- Deleting a template that's currently attached to an alert: the alert keeps a reference but will fail to render — clean up the attached alerts first.
+
+## Tips for writing good alert emails
+
+- **Lead with action.** The subject should say what happened: `[Acme] 80% of monthly conversation quota consumed`.
+- **Include identifiers.** Recipients usually receive alerts for several customers — make `{metric_name}` and the team name visible in the body.
+- **Link to where to act.** Drop in a static link to your Pulse dashboard or runbook so the recipient knows what to do next.
+- **Test before sending.** Save a copy of the template, attach it to a low-priority alert with yourself as the only recipient, and trigger a test event.
+
+## Related articles
+
+- [Creating alerts](/alerts-monitoring/alerts)
+- [Configuring metrics](/alerts-monitoring/metrics)
+- [Alert history](/alerts-monitoring/alert-history)

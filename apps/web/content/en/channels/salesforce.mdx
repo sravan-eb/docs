@@ -1,9 +1,9 @@
 ---
-title: Web & App Channel
-description: How to deploy your AIDA chatbot on a website or web app using the Go-Live integration script.
+title: "Web & App Channel"
+description: "Deploy your AIDA bot to any website or web application using the Go-Live integration script."
 ---
 
-import { Callout, Steps } from 'nextra/components'
+import { Callout } from 'nextra/components'
 
 # Web & App Channel
 
@@ -11,25 +11,21 @@ Deploy your AIDA bot to any website or web application using the Go-Live integra
 
 ## Getting the Integration Script
 
-<Steps>
+1. **Open Go-Live.**
 
-### Open Go-Live
+    Click **Go Live** from the side menu bar to open the Go-Live page.
 
-Click **Go Live** from the side menu bar to open the Go-Live page.
+2. **Find the Web/Apps section.**
 
-### Find the Web/Apps section
+    The **Web/Apps** section shows your bot’s URL.
 
-The **Web/Apps** section shows your bot's URL.
+3. **Open the bot.**
 
-### Open the bot
+    Click **[Open in tab]** to open the bot URL directly in a new browser tab.
 
-Click **[Open in tab]** to open the bot URL directly in a new browser tab.
+4. **Get the script.**
 
-### Get the script
-
-Click **[Show script]** to view the JavaScript integration snippet. Copy and paste this into your website's HTML to embed the chatbot.
-
-</Steps>
+    Click **[Show script]** to view the JavaScript integration snippet. Copy and paste this into your website’s HTML to embed the chatbot.
 
 ## Multi-Build Sources
 
@@ -39,27 +35,24 @@ Multi-Build Sources lets you create multiple deployments of the same bot — for
 
 ### Adding a New Source
 
-<Steps>
+1. **Click Add Source.**
 
-### Click Add Source
+    On the Go-Live page, click the **Add Source** button below the default (Web/Apps) source.
 
-On the Go-Live page, click the **Add Source** button below the default (Web/Apps) source.
+2. **Enter source details.**
 
-### Enter source details
+    In the **Add New Source** popup:
 
-In the **Add New Source** popup:
-- Enter a **Source Name**
-- Select a **Language** from the dropdown (defaults to the bot's base language)
+    - Enter a **Source Name**
+    - Select a **Language** from the dropdown (defaults to the bot’s base language)
 
-### Publish
+3. **Publish.**
 
-Click **Publish** to start the build.
+    Click **Publish** to start the build.
 
-### Wait for build to complete
+4. **Wait for build to complete.**
 
-Click **Refresh** to update the build status. Status progresses from **In Progress** → **Build Ready**.
-
-</Steps>
+    Click **Refresh** to update the build status. Status progresses from **In Progress** → **Build Ready**.
 
 Once added, sources appear in creation order. Each source card displays the **Source Name**, **Language Key**, and a **Status Icon**.
 
@@ -68,16 +61,16 @@ Once added, sources appear in creation order. Each source card displays the **So
 After a source is built:
 
 | Action | How |
-|---|---|
+|----|----|
 | Open the bot | Click **[Open Bot]** on the source card |
-| View integration script | Click **"Show script"** |
-| Delete a source | Click **"Delete"** *(disabled while build is In Progress)* |
+| View integration script | Click **“Show script”** |
+| Delete a source | Click **“Delete”** *(disabled while build is In Progress)* |
 
 ### Source Name in Bot URL
 
 When opening Go-Live for a specific source, the source name is appended to the bot URL as a query parameter:
 
-```
+``` x:group
 https://your-bot-url.com/?source=SourceName
 ```
 
@@ -87,6 +80,6 @@ This allows you to track which source a conversation came from in Training, Live
 
 Click **Publish Builds** (next to the Refresh button) to open the **Publish Build** popup. Select the sources you want to rebuild, then click **Publish**.
 
-<Callout type="info">
-  Sources added via Multi-Build appear as filter options in the Training page, Live Data, and Analytics pages.
+<Callout>
+Sources added via Multi-Build appear as filter options in the Training page, Live Data, and Analytics pages.
 </Callout>

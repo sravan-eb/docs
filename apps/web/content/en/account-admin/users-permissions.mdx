@@ -1,16 +1,17 @@
 ---
-title: Users & Permissions
-description: Invite users, assign roles, and manage team membership in AIDA.
+title: "Users & Permissions"
+description: "The **User Rights** page is where you add, remove, and manage access for everyone on your team. It’s accessible to **AIDA Admin**, **Manager**, and **Team Owner** roles."
 ---
 
-import { Callout, Steps } from 'nextra/components'
+import { Callout } from 'nextra/components'
 
 # Users & Permissions
 
-The **User Rights** page is where you add, remove, and manage access for everyone on your team. It's accessible to **AIDA Admin**, **Manager**, and **Team Owner** roles.
+The **User Rights** page is where you add, remove, and manage access for everyone on your team. It’s accessible to **AIDA Admin**, **Manager**, and **Team Owner** roles.
 
-<Callout>
+<Callout type="info">
 **The ground rules:**
+
 - Only a Team Owner can deactivate or delete users
 - Managers can deactivate, but not delete
 - No one can revoke, deactivate, or reassign roles to a Team Owner
@@ -21,115 +22,95 @@ The **User Rights** page is where you add, remove, and manage access for everyon
 ## Who can invite whom
 
 | Your role | You can invite |
-|---|---|
+|----|----|
 | **Team Owner** | Every role — AIDA, LiveChat, ERA, Insights Lab, Manager, API & Services, Migrations |
 | **Manager** | API & Services, AIDA, LiveChat, ERA, Insights Lab *(but not other Managers or Team Owner)* |
 | **AIDA Admin** | AIDA User, AIDA Dashboard |
 
 ## Inviting a new user
 
-<Steps>
+1. **Open User Rights.**
 
-### Open User Rights
+    Click **[User rights]** in the navigation.
 
-Click **[User rights]** in the navigation.
+2. **Click Invite.**
 
-### Click Invite
+    Click the **[Invite]** button.
 
-Click the **[Invite]** button.
+3. **Fill in the details.**
 
-### Fill in the details
+    Enter the user’s **Email**, **First name**, and **Last name**.
 
-Enter the user's **Email**, **First name**, and **Last name**.
+4. **Assign a role.**
 
-### Assign a role
+    Select the role(s) you want to grant. If you pick an admin-level role for a product, all lower roles for that product are automatically checked and cannot be unchecked.
 
-Select the role(s) you want to grant. If you pick an admin-level role for a product, all lower roles for that product are automatically checked and cannot be unchecked.
+5. **Send the invitation.**
 
-### Send the invitation
-
-Click **[Send invite]**.
-
-</Steps>
+    Click **[Send invite]**.
 
 The invited user receives an email with a **Join Team** button. Clicking it takes them to a page where they set their password and complete signup.
 
-## Revoking a user's roles
+## Revoking a user’s roles
 
-Revoking a user's roles prevents them from logging in. All roles are removed in a single action — you can reassign them later.
+Revoking a user’s roles prevents them from logging in. All roles are removed in a single action — you can reassign them later.
 
-<Steps>
+1. **Open User Rights → find the user.**
 
-### Open User Rights → find the user
+    Locate the user card in the list.
 
-Locate the user card in the list.
+2. **Open the menu.**
 
-### Open the menu
+    Click the **[…]** on the user card.
 
-Click the **[...]** on the user card.
+3. **Revoke rights.**
 
-### Revoke rights
-
-Click **[Revoke rights]**, then **[Confirm]** in the popup.
-
-</Steps>
+    Click **[Revoke rights]**, then **[Confirm]** in the popup.
 
 The user receives a confirmation email listing the revoked roles.
 
 ## Deactivating a user
 
-<Steps>
+1. **Open User Rights → find the user.**
 
-### Open User Rights → find the user
+    Same starting point as revoking.
 
-Same starting point as revoking.
+2. **Deactivate.**
 
-### Deactivate
+    Click the **[…]** on the user card, then **[Deactivate user]**, and confirm.
 
-Click the **[...]** on the user card, then **[Deactivate user]**, and confirm.
-
-</Steps>
-
-<Callout type="info">
-  Deactivated users keep their role assignments. When reactivated, the previous roles are automatically restored — no re-assignment needed.
+<Callout>
+Deactivated users keep their role assignments. When reactivated, the previous roles are automatically restored — no re-assignment needed.
 </Callout>
 
 ## Reactivating a deactivated user
 
-<Steps>
+1. **Filter to deactivated users.**
 
-### Filter to deactivated users
+    Click **Show users** filter and select **Deactivated user list**.
 
-Click **Show users** filter and select **Deactivated user list**.
+2. **Reactivate.**
 
-### Reactivate
-
-Click **[...]** on the user card → **[Activate User]** → **[Confirm]**.
-
-</Steps>
+    Click **[…]** on the user card → **[Activate User]** → **[Confirm]**.
 
 ## Transferring team ownership
 
 A Team Owner can hand ownership to one of their Managers.
 
-<Steps>
+1. **Find the Manager in User Rights.**
 
-### Find the Manager in User Rights
+    Navigate to User Rights and locate the Manager you want to promote.
 
-Navigate to User Rights and locate the Manager you want to promote.
+2. **Initiate the transfer.**
 
-### Initiate the transfer
+    Click **[Transfer Ownership]** on the Manager’s user card and confirm.
 
-Click **[Transfer Ownership]** on the Manager's user card and confirm.
+3. **Verify with OTP.**
 
-### Verify with OTP
+    An OTP is sent to the current Team Owner’s email. Enter it and click **Confirm**.
 
-An OTP is sent to the current Team Owner's email. Enter it and click **Confirm**.
+4. **Re-login.**
 
-### Re-login
-
-Click **Re-login** and sign back in. The selected Manager becomes the Team Owner, and the previous Team Owner becomes a Manager.
-
-</Steps>
+    Click **Re-login** and sign back in. The selected Manager becomes the Team Owner, and the previous Team Owner becomes a Manager.
 
 For team-wide settings — 2FA, lockout policies, team name — see [Team Settings](/account-admin/team-settings).

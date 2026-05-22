@@ -1,0 +1,68 @@
+---
+title: "Alert History"
+description: "Every time an alert fires — successfully or not — Pulse records it."
+---
+
+# Alert History
+
+Every time an alert fires — successfully or not — Pulse records it. The **Alert History** view (also called the **Notification Log**) is the audit trail of what was sent, to whom, and what went wrong if a send failed.
+
+## Where to find it
+
+Two equivalent paths:
+
+- **Dashboard → Notification Log** tab — the headline view.
+- **Alerts → row menu → View history** — filtered to one specific alert.
+
+## What's recorded
+
+For every notification attempt:
+
+| Column | What it shows |
+|---|---|
+| **Triggered at** | Timestamp the alert evaluator decided to fire |
+| **Alert name** | Which alert produced this entry |
+| **Metric** | The metric that crossed its threshold (or the linked metric for contract/summary) |
+| **Triggered value** | Usage value at the moment of evaluation |
+| **Recipients** | The email addresses the message was sent to |
+| **Subject** | The rendered email subject |
+| **Status** | `sent` or `failed` |
+
+Clicking a row expands the rendered email body, so you can confirm what the recipient actually saw.
+
+## Filters
+
+The filter bar lets you narrow the list:
+
+- **Alert** — show entries for one or more alerts.
+- **Status** — only **failed**, only **sent**, or all.
+- **Date range** — typical ranges (today / 7 days / 30 days / custom).
+
+The default view is **all alerts, all statuses, last 30 days**.
+
+## Investigating a failed send
+
+When **Status** is `failed`, the row carries an error message and stack trace. Common reasons:
+
+| Error you'll see | What it means | How to fix |
+|---|---|---|
+| `template not found` | The alert references a deleted or disabled template | Re-attach an active template to the alert |
+| `recipient list empty` | All recipient addresses were blank or invalid | Edit the alert and re-enter recipients |
+| `auth service unavailable` | The email service couldn't authenticate | Try again later; contact Enterprise Bot if it persists |
+| `evaluation returned 0 / query error` | The underlying usage query failed | Inspect the metric's `queryName` and contract dates |
+
+Failed sends do **not** retry automatically. Resolve the cause, then either wait for the next scheduled evaluation or trigger the alert manually (Team Owner only — coming soon).
+
+## Retention
+
+Alert history rows are retained for **90 days** by default. Older entries are purged on a background sweep. If you need long-term records, export the relevant view to CSV before that window closes.
+
+## Exporting
+
+Click **Export CSV** on the history view to download the filtered list. The export includes all columns plus the full rendered body — useful when stakeholders ask for evidence of communications.
+
+## Related articles
+
+- [Creating alerts](/alerts-monitoring/alerts)
+- [Customizing email templates](/alerts-monitoring/email-templates)
+- [Configuring metrics](/alerts-monitoring/metrics)

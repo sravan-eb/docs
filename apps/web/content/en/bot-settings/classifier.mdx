@@ -1,14 +1,14 @@
 ---
-title: Classifier (Legacy)
-description: Legacy engine that matches user messages to intents. Replaced by agent tool calling.
+title: "Classifier (Legacy)"
+description: "<Callout type='warning'> **Deprecated — being phased out by end of 2026.** The Classifier only exists to serve **intent-based** bots, which are themselves legacy."
 ---
 
-import { Callout, Steps } from 'nextra/components'
+import { Callout } from 'nextra/components'
 
 # Classifier (Legacy)
 
 <Callout type="warning">
-  **Deprecated — being phased out by end of 2026.** The Classifier only exists to serve **intent-based** bots, which are themselves legacy. New bots should be built as [Agents](/getting-started/first-bot) — agents decide what to do (including when to trigger a flow) via **tool calling**, not classification.
+**Deprecated — being phased out by end of 2026.** The Classifier only exists to serve **intent-based** bots, which are themselves legacy. New bots should be built as [Agents](/getting-started/first-bot) — agents decide what to do (including when to trigger a flow) via **tool calling**, not classification.
 </Callout>
 
 The **Classifier** is the engine that matches user messages to intents using Machine Learning (ML) and Elasticsearch (ES).
@@ -19,7 +19,7 @@ For all newly created bots, the **Classifier is disabled by default**. This is a
 
 When you create a new bot, AIDA shows this note:
 
-> *"Classification is an optional feature and is disabled by default. Enable the Classifier from Bot Settings."*
+> *“Classification is an optional feature and is disabled by default. Enable the Classifier from Bot Settings.”*
 
 New bots come with only three system default intents — `default_welcome`, `default_reset`, and `default_fallback`.
 
@@ -28,49 +28,47 @@ New bots come with only three system default intents — `default_welcome`, `def
 When the Classifier is off, most classification-driven features are hidden or locked:
 
 | Area | Behavior when Classifier is OFF |
-|---|---|
+|----|----|
 | **User queries** | All queries route to the Fallback intent — even ones with matching triggers |
 | **Intent responses** | Only trigger for **events**, not for user text |
-| **Intents page → Triggers** | Locked with an overlay: *"Cannot access triggers — Classifier is disabled"* |
-| **Intents search filter** | "Intents by Response" option is removed |
+| **Intents page → Triggers** | Locked with an overlay: *“Cannot access triggers — Classifier is disabled”* |
+| **Intents search filter** | ”Intents by Response” option is removed |
 | **Intent Explainer** | Hidden from the testing window |
 | **Training page → Training Status column** | Disabled (column and filter hidden) |
 | **Training page → Configure/Validate/Ignore buttons** | Disabled for most responses |
 | **Configure button** | Remains active only for Flows, Blitzico, and LLM responses |
-| **Fallback responses** | Show reason *"NO ENGINE ENABLED"* in the Configure Response popup |
+| **Fallback responses** | Show reason *“NO ENGINE ENABLED”* in the Configure Response popup |
 
 ## Enabling the Classifier
 
-<Steps>
+1. **Open Bot Settings.**
 
-### Open Bot Settings
+    Click **Bot Settings** in the side menu.
 
-Click **Bot Settings** in the side menu.
+2. **Go to the Classifier tab.**
 
-### Go to the Classifier tab
+    Click the **Classifier** tab.
 
-Click the **Classifier** tab.
+3. **Toggle on.**
 
-### Toggle on
-
-Turn on **Enable Classifier**.
-
-</Steps>
+    Turn on **Enable Classifier**.
 
 Enabling the Classifier immediately triggers ML training and an Elasticsearch refresh. All existing intents are processed and activated.
 
-<Callout type="info">
-  After enabling, give the first training cycle a few minutes to complete. You'll then be able to access Triggers, validate responses from the Training page, and use Intent Explainer.
+<Callout>
+After enabling, give the first training cycle a few minutes to complete. You’ll then be able to access Triggers, validate responses from the Training page, and use Intent Explainer.
 </Callout>
 
 ## When to enable the Classifier
 
 **Keep it disabled if:**
-- You're building a bot driven purely by events (a form assistant, a flow-based bot).
-- You have fewer than ~50 triggers per intent and don't want false classifications.
-- You're using the bot as a pass-through to Flows or Blitzico.
+
+- You’re building a bot driven purely by events (a form assistant, a flow-based bot).
+- You have fewer than ~50 triggers per intent and don’t want false classifications.
+- You’re using the bot as a pass-through to Flows or Blitzico.
 
 **Enable it once:**
-- You've added at least 50 triggers per intent.
-- You've defined at least 5–10 distinct intents.
+
+- You’ve added at least 50 triggers per intent.
+- You’ve defined at least 5–10 distinct intents.
 - You want the bot to handle free-form user text beyond exact trigger matches.

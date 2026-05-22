@@ -18,6 +18,18 @@ npm run build        # next build + pagefind index generation
 npm run start        # http://localhost:3000 — search works here
 ```
 
+### If port 3000 is in use locally
+
+Next.js silently falls through to the next free port if 3000 is taken, but the browser will still hit whatever app is on 3000. If that other app has authentication or different routing, `/_pagefind/pagefind.js` will get intercepted and search will look broken (returns no results). To avoid this, run on an explicit free port:
+
+```bash
+cd apps/web
+PORT=3050 npm run start         # or use the helper:
+npm run start:local             # alias for PORT=3050 next start
+```
+
+Then open `http://localhost:3050/`. The pagefind index is served at `/_pagefind/pagefind.js` regardless of port.
+
 ## Tests
 
 ```bash

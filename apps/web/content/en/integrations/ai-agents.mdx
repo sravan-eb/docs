@@ -1,6 +1,6 @@
 ---
-title: AI and agent nodes
-description: Use LLM, RAG, Summariser, Classifier, Entity Extraction, and fully autonomous Agentic AI nodes in your flows.
+title: "AI and agent nodes"
+description: "Flows include seven AI nodes that cover everything from a single LLM call to an autonomous agent that plans and executes multi-step actions."
 ---
 
 import { Callout } from 'nextra/components'
@@ -9,24 +9,24 @@ import { Callout } from 'nextra/components'
 
 Flows include seven AI nodes that cover everything from a single LLM call to an autonomous agent that plans and executes multi-step actions. This article explains each node, when to use it, and how to configure it.
 
-<Callout type="info">
-  **Note:** In the workspace palette, these nodes live under **AI tools**, which carries an **α** (alpha) badge for the category. Every individual node inside — **LLM node**, **RAG node**, **Summariser**, **Classifier**, **LLM entity extraction**, and **Agentic AI** — also carries its own **β** (beta) badge. Treat both badges as a heads-up that the surface area is still evolving and that some configuration options or behaviors may change between releases.
+<Callout>
+**Note:** In the workspace palette, these nodes live under **AI tools**, which carries an **α** (alpha) badge for the category. Every individual node inside — **LLM node**, **RAG node**, **Summariser**, **Classifier**, **LLM entity extraction**, and **Agentic AI** — also carries its own **β** (beta) badge. Treat both badges as a heads-up that the surface area is still evolving and that some configuration options or behaviors may change between releases.
 </Callout>
 
 **In this article**
 
-- [Before you begin](#before-you-begin)
-- [LLM node](#llm-node)
-- [RAG node](#rag-node)
-- [Summariser node](#summariser-node)
-- [Classifier node](#classifier-node)
-- [LLM Entity Extraction node](#llm-entity-extraction-node)
-- [Agentic AI node](#agentic-ai-node)
-- [Creating an agent](#creating-an-agent)
-- [Using an agent in a flow](#using-an-agent-in-a-flow)
-- [Triggering a flow from an agent (tool call)](#triggering-a-flow-from-an-agent-tool-call)
-- [Inspecting an agent's response pipeline](#inspecting-an-agents-response-pipeline)
-- [Related articles](#related-articles)
+- Before you begin
+- LLM node
+- RAG node
+- Summariser node
+- Classifier node
+- LLM Entity Extraction node
+- Agentic AI node
+- Creating an agent
+- Using an agent in a flow
+- Triggering a flow from an agent (tool call)
+- Inspecting an agent’s response pipeline
+- Related articles
 
 ## Before you begin
 
@@ -52,16 +52,16 @@ Use the **LLM** node to call an LLM service with a system prompt and branch on w
 **Outputs:**
 
 - **Success** — the LLM returned a response.
-- **Otherwise** — the LLM didn't return a response.
+- **Otherwise** — the LLM didn’t return a response.
 - **Catch Error** — something went wrong during execution.
 
 ## RAG node
 
-Use the **RAG** node to combine real-time knowledge retrieval with LLM generation. RAG grounds the response in your indexed documents (DocBrain, EnterpriseBot's patented retrieval technology) so the model hallucinates less.
+Use the **RAG** node to combine real-time knowledge retrieval with LLM generation. RAG grounds the response in your indexed documents (DocBrain, EnterpriseBot’s patented retrieval technology) so the model hallucinates less.
 
 **Modes:**
 
-- **RAGForge** — reuse the bot's existing RAG config. You can still override specific settings.
+- **RAGForge** — reuse the bot’s existing RAG config. You can still override specific settings.
 - **Custom** — pick the LLM and the configuration yourself.
 
 **General configuration:**
@@ -92,12 +92,12 @@ Use the **RAG** node to combine real-time knowledge retrieval with LLM generatio
 
 **Guardrails:**
 
-| Input rules | Output rules |
-|---|---|
-| Limit user message length | Rule / Prompt leak detection |
-| Prompt injection detection | Black list |
-| Black list |  |
-| Abbreviation expansion |  |
+| Input rules                | Output rules                 |
+|----------------------------|------------------------------|
+| Limit user message length  | Rule / Prompt leak detection |
+| Prompt injection detection | Black list                   |
+| Black list                 |                              |
+| Abbreviation expansion     |                              |
 
 **PII anonymiser:**
 
@@ -151,7 +151,7 @@ An agent has four capabilities:
 **Tools your agent can use:**
 
 | Tool | What it does |
-|---|---|
+|----|----|
 | **API** | Call external services — CRM, ticketing, payments, translation. |
 | **KB** | Use a DocBrain or Knowledge Base as a reference source (RAG-style). |
 | **Table** | Query structured CSV data with SQL-like queries. |
@@ -165,56 +165,56 @@ For the full setup of each tool type, see [Data and tool integrations](/integrat
 
 To create a new agent from the **Agents** page:
 
-1. Open the **Agents** page and click **Create**.
-2. Fill in the following fields:
-   - **Name**
-   - **Description** — natural-language instructions for the agent.
-   - **Enhance Prompt** — click to auto-expand the description.
-   - **Expected Output** — the format you want back.
-   - **Tools** — the tools the agent can use.
-3. Review the **Advanced Setup** options: Model, Add history to messages, Number of history responses, Add datetime to instructions, Timezone, Tool call limit, Markdown.
-4. Click **Create**.
+1.  Open the **Agents** page and click **Create**.
+2.  Fill in the following fields:
+    - **Name**
+    - **Description** — natural-language instructions for the agent.
+    - **Enhance Prompt** — click to auto-expand the description.
+    - **Expected Output** — the format you want back.
+    - **Tools** — the tools the agent can use.
+3.  Review the **Advanced Setup** options: Model, Add history to messages, Number of history responses, Add datetime to instructions, Timezone, Tool call limit, Markdown.
+4.  Click **Create**.
 
 ## Using an agent in a flow
 
 To place an existing agent or create a new one from inside a flow:
 
-1. Open the flow in the workspace.
-2. Drag an **Agentic AI** node from the **AI tools** palette onto the canvas.
-3. Either:
-   - Click **Create Agent** to define a new agent inline (same fields as the Agents page), or
-   - Pick an existing agent from the **Select Agent** dropdown. The node's configuration is auto-populated.
+1.  Open the flow in the workspace.
+2.  Drag an **Agentic AI** node from the **AI tools** palette onto the canvas.
+3.  Either:
+    - Click **Create Agent** to define a new agent inline (same fields as the Agents page), or
+    - Pick an existing agent from the **Select Agent** dropdown. The node’s configuration is auto-populated.
 
 ## Triggering a flow from an agent (tool call)
 
 Agents can also launch flows — register a flow as a tool on the agent and the agent calls it when the conversation needs it.
 
-1. Open **Agent Configuration** for your agent.
-2. Go to the **Tools** tab.
-3. Click **+** to open the **Add Tools** dialog.
-4. Enter a name and a clear **Description** of what the flow does and when the agent should call it.
-5. Finish the rest of the tool configuration and click **Save**.
+1.  Open **Agent Configuration** for your agent.
+2.  Go to the **Tools** tab.
+3.  Click **+** to open the **Add Tools** dialog.
+4.  Enter a name and a clear **Description** of what the flow does and when the agent should call it.
+5.  Finish the rest of the tool configuration and click **Save**.
 
 This works the same way in both agent modes:
 
 | Agent mode | How the flow is triggered |
-|---|---|
+|----|----|
 | **Standard (cascaded)** | The agent plans the response and invokes the flow as one of its tool calls. |
 | **Realtime Voice-to-Voice** | Low-latency voice agents (Gemini Live, GPT-realtime) invoke the flow mid-conversation without leaving the voice session. |
 
 <Callout type="warning">
-  **Important:** The legacy way to trigger a flow was to route an intent's **Response → Action** to the flow's route ID. This still works for intent-based bots but is being phased out by the end of 2026. New bots should use agent tool calls instead. See [Managing flows in AIDA → How flows get triggered](/integrations/flows-basics#how-flows-get-triggered).
+**Important:** The legacy way to trigger a flow was to route an intent’s **Response → Action** to the flow’s route ID. This still works for intent-based bots but is being phased out by the end of 2026. New bots should use agent tool calls instead. See [Managing flows in AIDA → How flows get triggered](/integrations/flows-basics#how-flows-get-triggered).
 </Callout>
 
-## Inspecting an agent's response pipeline
+## Inspecting an agent’s response pipeline
 
 When an agent runs, you can inspect each step of the pipeline to understand why the agent made the decisions it did.
 
 | Section | What you see |
-|---|---|
+|----|----|
 | **Request Details** | Intent *(legacy field — populated only for intent-triggered runs)*, Action, LLM used, Message ID, Response Time, Agent Prompt. |
-| **Tools Added** | The list of tools configured on the agent, including each tool's parameters. |
-| **Response Section (per tool call)** | System Prompt, Context, Result (the arguments passed to the tool), and the LLM's response. |
+| **Tools Added** | The list of tools configured on the agent, including each tool’s parameters. |
+| **Response Section (per tool call)** | System Prompt, Context, Result (the arguments passed to the tool), and the LLM’s response. |
 
 This makes debugging much easier — you can see exactly what the agent looked at, what it called, and what it returned at each step.
 

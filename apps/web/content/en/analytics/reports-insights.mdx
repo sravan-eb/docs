@@ -1,6 +1,6 @@
 ---
-title: Reports & Insights
-description: Aggregate metrics, trend charts, and exportable logs for your bot.
+title: "Reports & Insights"
+description: "The Reports & Insights page (Analytics Beta) gives you aggregate metrics for conversations, agent handoffs, feedback, and intent performance."
 ---
 
 import { Callout } from 'nextra/components'
@@ -13,7 +13,7 @@ The Reports & Insights page (Analytics Beta) gives you aggregate metrics for con
 
 Every data card shows the change versus the previous period:
 
-```
+``` x:group
 Change % = (Current − Previous) ÷ Previous × 100
 ```
 
@@ -31,7 +31,7 @@ Sessions created via the Go-Live URL where the user sent at least one message. T
 
 ### Average real conversation count (hourly)
 
-```
+``` x:group
 Avg = Total conversations in hour ÷ ((end date − start date) + 1)
 ```
 
@@ -43,7 +43,7 @@ Counts messages sent by users across both bot conversations and agent conversati
 
 ### Average user messages
 
-```
+``` x:group
 Avg user messages = count per hour-day ÷ ((end date − start date) + 1)
 ```
 
@@ -55,7 +55,7 @@ Counts every request to hand off to a human agent — whether via chatbot or voi
 
 ### Sessions with Agent Request %
 
-```
+``` x:group
 % = (Unique agent requests sent) ÷ (Total real conversations) × 100
 ```
 
@@ -68,11 +68,11 @@ Counts every request to hand off to a human agent — whether via chatbot or voi
 
 ### Trained queries
 
-Count of queries validated or configured on the [Training page](/intents-entities/train-conversations). Ignored queries don't count.
+Count of queries validated or configured on the [Training page](/intents-entities/train-conversations). Ignored queries don’t count.
 
 ### Intent accuracy %
 
-```
+``` x:group
 Accuracy = Validated ÷ (Validated + Configured) × 100
 ```
 
@@ -80,31 +80,31 @@ Accuracy = Validated ÷ (Validated + Configured) × 100
 
 ### Bot Average Rating
 
-```
+``` x:group
 Bot Avg Rating = Total session feedback rating count ÷ Total number of session feedbacks
 ```
 
 ### Average conversation feedback rating
 
-```
+``` x:group
 Avg conv feedback = Total rating count ÷ Total number of feedback responses
 ```
 
 Ratings use a 1–5 scale:
 
-| Score | Label |
-|---|---|
-| 5 | Excellent |
-| 4 | Good |
-| 3 | Average |
-| 2 | Bad |
-| 1 | Poor |
+| Score | Label     |
+|-------|-----------|
+| 5     | Excellent |
+| 4     | Good      |
+| 3     | Average   |
+| 2     | Bad       |
+| 1     | Poor      |
 
 ## Conversation duration
 
 ### Average Conversation Duration
 
-```
+``` x:group
 Avg Duration = Total duration of real conversations ÷ Number of real conversations
 ```
 
@@ -120,7 +120,7 @@ The **Intent ranking** section surfaces the top 10 most-triggered intents, exclu
 
 ### Intent Ranking %
 
-```
+``` x:group
 Ranking % = (Count of a particular intent triggered) ÷ (Total intents triggered) × 100
 ```
 
@@ -133,14 +133,26 @@ Each intent shows:
 
 ### Exit Percentage
 
-```
+``` x:group
 Exit % = (Sessions ended in that intent) ÷ (Total sum of intent exit count) × 100
 ```
 
-<Callout>
-  Exit counts are visible in the downloaded CSV/Excel export but not in the UI — download the full query log to analyze exits in detail.
+<Callout type="info">
+Exit counts are visible in the downloaded CSV/Excel export but not in the UI — download the full query log to analyze exits in detail.
 </Callout>
 
 ## Exporting
 
 Click **Download** on any report to get a full export of query logs for the current filter in Excel format.
+
+## LLM token usage
+
+For LLM cost tracking, Reports & Insights doesn't go below the team level. If you need to see how many tokens each individual agent — or each model an agent is calling — consumed in a given window, use the dedicated [**Token Usage** dashboard in Pulse](/alerts-monitoring/token-usage). It supports three drill levels (team → assistant → assistant×model), the same filters you see here (date range, timezone, model, assistant type), and an environment-wide summary for Pulse App Admins.
+
+## Want to be alerted when a number moves?
+
+Reports & Insights is read-only — it tells you what happened, but it doesn't notify you. If you want an email when conversations cross a threshold, spike day-over-day, or roll into a new contract window, set up an [alert in Pulse](/alerts-monitoring/alerts). Common patterns:
+
+- **Quota tracking** — email when conversations or tokens reach 80% / 100% of the monthly limit. See [Quota threshold alerts](/alerts-monitoring/alerts#quota-threshold-alerts).
+- **Anomaly detection** — email when daily volume spikes or drops more than X%. See [Trend alerts](/alerts-monitoring/alerts#trend-alerts).
+- **Monthly digests** — email the team a summary of all key metrics at the start of each month. See [Summary alerts](/alerts-monitoring/alerts#summary-alerts).

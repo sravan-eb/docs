@@ -1,22 +1,22 @@
 ---
-title: Multilingual
-description: Let your bot understand and respond in the user's preferred language.
+title: "Multilingual"
+description: "AIDA’s multilingual feature translates user messages into the bot’s base language for classification, and translates bot responses back into the user’s language."
 ---
 
-import { Callout, Steps } from 'nextra/components'
+import { Callout } from 'nextra/components'
 
 # Multilingual
 
-AIDA's multilingual feature translates user messages into the bot's base language for classification, and translates bot responses back into the user's language. This lets a single bot serve users across many languages without duplicating intents.
+AIDA’s multilingual feature translates user messages into the bot’s base language for classification, and translates bot responses back into the user’s language. This lets a single bot serve users across many languages without duplicating intents.
 
 Multilingual is available to **Admin**, **Team Owner**, and **Manager** roles.
 
 ## Two toggles
 
 | Toggle | Effect when ON |
-|---|---|
-| **User Query** | The user's message is translated into the bot's base language before being sent to the classifier |
-| **Response** | The bot's reply is translated back into the user's language before being shown |
+|----|----|
+| **User Query** | The user’s message is translated into the bot’s base language before being sent to the classifier |
+| **Response** | The bot’s reply is translated back into the user’s language before being shown |
 
 You can enable one, both, or neither — depending on whether you want the bot to accept input in other languages, respond in other languages, or both.
 
@@ -40,37 +40,33 @@ Translation applies to all of these response types:
 
 Multilingual uses an LLM for translation. You can configure:
 
-| Setting | Range | Default |
-|---|---|---|
-| **Model** | Choose from the dropdown | — |
-| **Prompt** | Editable template | — |
-| **Timeout** | 5 – 180 seconds | 30 |
-| **Temperature** | 0 – 1 | 0.2 |
+| Setting         | Range                    | Default |
+|-----------------|--------------------------|---------|
+| **Model**       | Choose from the dropdown | —       |
+| **Prompt**      | Editable template        | —       |
+| **Timeout**     | 5 – 180 seconds          | 30      |
+| **Temperature** | 0 – 1                    | 0.2     |
 
 Lower temperature values produce more predictable, literal translations; higher values allow more creative phrasing at the risk of meaning drift. **0.2 is a safe default** for help-desk use.
 
 ## Enabling multilingual
 
-<Steps>
+1. **Go to Bot Settings.**
 
-### Go to Bot Settings
+    Click **Bot Settings** from the side menu.
 
-Click **Bot Settings** from the side menu.
+2. **Open Multilingual.**
 
-### Open Multilingual
+    Click the Multilingual section.
 
-Click the Multilingual section.
+3. **Turn on the toggle(s) you need.**
 
-### Turn on the toggle(s) you need
+    Enable **User Query** and/or **Response**.
 
-Enable **User Query** and/or **Response**.
+4. **Confirm with OTP.**
 
-### Confirm with OTP
-
-An OTP is sent to the Team Owner's email. Enter it to confirm.
-
-</Steps>
+    An OTP is sent to the Team Owner’s email. Enter it to confirm.
 
 <Callout type="warning">
-  OTP confirmation is required every time you enable multilingual features. Make sure your Team Owner has email access before starting.
+OTP confirmation is required every time you enable multilingual features. Make sure your Team Owner has email access before starting.
 </Callout>

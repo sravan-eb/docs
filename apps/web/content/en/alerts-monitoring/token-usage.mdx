@@ -1,0 +1,97 @@
+---
+title: "Token Usage"
+description: "The **Token Usage** dashboard shows how many LLM tokens your AIDA environment has consumed — broken down by team, by assistant (bot or agent), and by model."
+---
+
+import { Callout } from 'nextra/components'
+
+# Token Usage
+
+The **Token Usage** dashboard shows how many LLM tokens your AIDA environment has consumed — broken down by team, by assistant (bot or agent), and by model. Use it to forecast spend, spot a runaway agent, or attribute usage to the right cost center.
+
+Token Usage is available to **Pulse App Admins** for the whole environment and to **Team Owners / Managers** for their own team.
+
+## The three views
+
+The dashboard drills three levels deep. You start at the top, click into a team to see its assistants, then click into an assistant to see model-level usage.
+
+### 1. Team view
+
+The default view. One row per team with:
+
+- **Team name** and **owner**
+- **Total input tokens**, **output tokens**, **total tokens**
+- **LLM request count**
+- **# of distinct models used**
+- **Top models** chip list
+
+Use the team search at the top to narrow to specific teams. Click a row to drill in.
+
+### 2. Assistant view
+
+After clicking a team, you see one row per assistant (AIDA bot, AI agent, or ERA bot) in that team:
+
+- **Assistant name** and **type** (`sse` for AIDA bot, `agentic` for AI agent, `era` for ERA bot)
+- Token totals as above
+- **Models used** by this assistant
+
+Click an assistant row to drill into model-level rows.
+
+### 3. Assistant × model view
+
+The deepest view. One row per `(assistant, model)` pair:
+
+- **Assistant name**
+- **Model name** — e.g. `gpt-4o-mini`, `gemini-live-2.5-flash`
+- **Input / output / total tokens**
+- **Request count**
+
+This is where you can tell whether a single agent is the heavy spender, or whether usage is spread.
+
+## Filters
+
+The filter bar applies to whichever view you're in.
+
+| Filter | What it does |
+|---|---|
+| **Date range** | Limit usage to a time window. Defaults to the current month. |
+| **Timezone** | Aligns date boundaries to your local time. Defaults to UTC. |
+| **Assistant type** | Filter to one of `sse`, `agentic`, or `era` |
+| **Models** | Multi-select; restricts rows to those that used the chosen model(s) |
+
+The filters compose — pick a date range *and* an assistant type and you get just that slice.
+
+## Environment-wide summary (Pulse App Admin)
+
+If you sign in as a Pulse App Admin, the dashboard also exposes a **Global Summary** mode that aggregates across **all teams**. It shows the same totals (input / output / total tokens, request count) plus:
+
+- **Team count** — how many teams contributed tokens in the period.
+- **Assistant count** — how many assistants ran.
+- **Model count** — how many distinct models were called.
+- **Model breakdown** — per-model totals environment-wide.
+- **Assistant type breakdown** — totals for `sse`, `agentic`, `era`.
+
+Toggle Global Summary from the top of the Token Usage page.
+
+<Callout>
+The Global Summary view honors the same date range, timezone, assistant type, and model filters as the per-team view.
+</Callout>
+
+## Exporting
+
+Click **Export CSV** to download the current view. The export includes every column you can see on screen — useful for forwarding to finance or pasting into a quarterly review deck.
+
+## What counts as a token?
+
+- **Input tokens** — tokens in the prompt your agent sends to the LLM (system prompt + retrieved context + user message + tool definitions).
+- **Output tokens** — tokens the LLM generates in the response.
+- **Audio tokens** — for realtime voice agents, tokens consumed by audio I/O.
+- **Cached tokens** — tokens served from the model's prompt cache (typically billed at a fraction of input cost).
+
+**Total tokens** in the dashboard is the sum of all four. Your contract may price input, output, and cached differently — refer to your commercial agreement for the per-token rate.
+
+## Related articles
+
+- [Token-based metrics for alerting](/alerts-monitoring/metrics)
+- [Quota threshold alerts on token usage](/alerts-monitoring/alerts#quota-threshold-alerts)
+- [Analytics — Reports & Insights](/analytics/reports-insights)

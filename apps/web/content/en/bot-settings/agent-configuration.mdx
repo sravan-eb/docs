@@ -1,186 +1,249 @@
 ---
-title: Agent Configuration
-description: Fine-tune your agent's prompts, model, tools, voice, and language settings after the initial wizard.
+title: "Agent Configuration"
+description: "After the [Agent wizard](/getting-started/first-bot) finishes, you land on the **Agent Configuration** panel."
 ---
 
 import { Callout } from 'nextra/components'
 
 # Agent Configuration
 
-After you finish the [Getting Started wizard](/getting-started/first-bot), you land on the **Agent Configuration** panel. This is where you fine-tune everything the wizard set up for you — prompts, model, tools, voice behavior, and language support.
+After the [Agent wizard](/getting-started/first-bot) finishes, you land on the **Agent Configuration** panel. This is your day-to-day workspace — where you tune the agent's prompt, change its model, attach tools, and (for voice agents) configure the voice and language.
 
-The banner at the top of the page shows your **Agent mode** (Standard or Realtime Voice). You can switch modes from the dropdown if needed.
+## What you'll learn
 
-The panel has **five tabs**: **Prompts**, **Model**, **Tools**, **Voice**, **Language**.
+- **What each of the five tabs does** — Prompts, Model, Tools, Voice, Language
+- **How to write a system prompt** that produces consistent, on-brand answers
+- **When to swap models** and what trade-offs you're making
+- **How to attach tools** — Knowledge Base, HTTP APIs, Flows
+- **The agent essentials sidebar** — Conversation Logs, Analytics, Channels
 
-## The Agent Essentials side menu
+## Before you begin
 
-The left-hand sidebar groups everything you'll need while building an agent under **Agent Essentials**:
+- You've **created an agent** with the wizard ([Creating Your First Agent](/getting-started/first-bot)).
+- You have **Team Owner**, **Manager**, **AIDA Admin**, or **AIDA User** role. AIDA Dashboard users can view but not edit.
+
+## How to find it
+
+From the **Home page**, click any agent card. The Agent Configuration panel opens automatically.
+
+At the top of the panel you'll see a banner with the agent's current **mode** — **Standard** or **Realtime Voice**. You can switch modes from this dropdown.
+
+<Callout type="warning">
+**Switching modes resets your model.** When you change between Standard and Realtime Voice, AIDA resets the model selection to a sensible default for the new mode. After switching, head to the **Model** tab and re-pick your model.
+</Callout>
+
+## The Agent Essentials sidebar
+
+The left sidebar groups everything you'll need around the agent into one menu:
 
 | Item | What it opens |
 |---|---|
-| **Agent** <sup>Beta</sup> | The Agent Configuration panel you're on now — Prompts, Model, Tools, Voice, Language. |
-| **Conversation Logs** <sup>Beta</sup> | A searchable history of every conversation the agent has had, with full per-turn detail. |
-| **Analytics** <sup>Beta</sup> | Volume, resolution, and quality dashboards for the agent. See [Analytics](/analytics). |
-| **Connect to Source** <sup>Beta</sup> | Connect the agent to inbound channels and external sources — see [Channels](/channels). |
-
-<Callout type="info">
-  **Note:** Each item carries a **Beta** label while we stabilize the agent surface area. Capabilities, layouts, and labels may shift between releases — check this page after upgrades for any changes.
-</Callout>
-
-## Prompts
-
-Define the instructions and behavior guidelines your agent uses.
-
-
-**Welcome Prompt**
-
-The opening message the agent sends when a conversation starts. The wizard seeds this based on the welcome message you wrote in Step 2 — you can edit, translate, or completely rewrite it here.
-
-**Instructions / Prompt**
-
-The core system prompt that drives agent behavior. The wizard auto-generates this from your "What should your AI assistant do?" input. A typical generated prompt includes:
-
-- The agent's identity (name, company)
-- Primary capabilities (what it should answer, what it should do)
-- Step-by-step instructions for common conversations
-- Tone and style guidelines
-- Escalation rules (when to hand off to a human)
-
-**Enhance prompt**
-
-Both prompt fields have an **Enhance prompt** button. Click it to ask AIDA's LLM to improve the existing prompt — add clarity, fill in missing guardrails, tighten up wording.
+| **Agent** | The five-tab configuration panel you're reading about now |
+| **Conversation Logs** | A searchable history of every conversation the agent has had, with full per-turn detail |
+| **Analytics** | Volume, resolution, and quality dashboards — see [Analytics](/analytics) |
+| **Connect to Source** | Connect the agent to web, WhatsApp, voice, or other channels — see [Channels](/channels) |
 
 <Callout>
-  Re-run **Enhance prompt** any time you add new tools or change the agent's scope. It keeps instructions in sync with the agent's current capabilities.
+**Beta label on some items.** You may see a small **Beta** chip on the items above. AIDA is actively improving these surfaces, and labels or layouts may change slightly between releases. The underlying functionality is stable.
 </Callout>
 
-## Model
+## The five tabs at a glance
 
-Configure the AI model and core settings that power your agent.
+| Tab | What it controls | Available for |
+|---|---|---|
+| **Prompts** | The welcome message and system prompt that steer the agent's behavior | Standard and Realtime Voice |
+| **Model** | The LLM the agent runs on, plus how much conversation history it keeps in context | Standard and Realtime Voice |
+| **Tools** | The external capabilities the agent can call — Knowledge Base, HTTP APIs, Flows | Standard and Realtime Voice |
+| **Voice** | Voice name, denoiser, audio codec | Realtime Voice only |
+| **Language** | Supported languages and per-language voice overrides | Realtime Voice only |
 
+There's also a **Security** sub-area for PII redaction and (where enabled) guardrails. Most teams only need to look at this when going live.
 
-**Model**
+## Prompts — the agent's instructions
 
-Pick the LLM that runs the agent. Available models depend on your workspace and mode (Standard vs Realtime Voice). Typical options include:
+Two prompt fields control everything the agent says.
 
-- `vertex_ai/gemini-live-2.5-flash-native-audio/europe-west8` — Gemini Live (Realtime Voice)
-- `azure/azure/gpt-4o-mini-realtime-preview/global` — GPT-4o mini realtime (Realtime Voice)
-- `azure/gpt-realtime-1.5/global` — GPT realtime 1.5 (Realtime Voice)
-- `azure/gpt-realtime-mini/global` — GPT realtime mini (Realtime Voice)
-- ...and more (searchable via the dropdown)
+### Welcome Prompt
 
-The dropdown shows a **Total count** badge so you know how many models your team has access to.
+The opener — what the agent says on turn 1 of every conversation. The wizard seeds this from the welcome message you wrote, but you can rewrite it any time.
 
-**History Configuration**
+A good welcome message is:
 
-Control how much conversation history the agent keeps in context.
+- **Short** (one or two sentences)
+- **Friendly** without being saccharine
+- **Specific** about what the agent can help with
+
+> *"Hi! I'm Alex from Acme Coffee. I can help with our hours, locations, menu, and ordering. What can I do for you?"*
+
+<Callout type="info">
+**Tone advice.** Pick a tone that matches your brand. Banks: formal and reassuring. Coffee shops: warm and casual. Software products: helpful and direct. The agent will follow your tone throughout the conversation.
+</Callout>
+
+### Instructions / Prompt (the system prompt)
+
+This is the heart of the agent. It tells the LLM:
+
+- **Who the agent is** — its name, the company, its role
+- **What it should help with** — the categories of questions
+- **What it must not do** — topics to avoid, claims to never make
+- **How it should sound** — tone, formality, response length
+- **When to escalate** — what triggers a handoff to a human
+
+The wizard auto-generated a first draft from your "What should your AI assistant do?" description. Read it carefully — it's surprisingly good, but there are always edits you'll want to make.
+
+**Good prompt structure:**
+
+```
+You are Alex, a customer service assistant for Acme Coffee.
+
+You help customers with:
+- Store hours and locations
+- Our menu and ingredients
+- Mobile ordering and pickup
+- Catering inquiries (collect name + email and tell them we'll follow up)
+
+You DO NOT:
+- Discuss competitors' products
+- Give nutrition or allergy advice — refer to our website
+- Process refunds or take payment information
+
+Be warm but concise. Keep answers under 3 sentences when possible.
+If the customer is upset or asks for a human, escalate immediately.
+```
+
+### Enhance prompt
+
+Both fields have an **Enhance prompt** button. Clicking it asks the LLM to improve the existing prompt — adding guardrails, tightening wording, filling gaps.
+
+<Callout type="info">
+**When to re-run Enhance prompt.** - When you've added new tools (so the prompt explains when to call them)
+- When you've broadened the agent's scope
+- When you find a class of answers the agent gets wrong — paste the failure mode into the prompt as a negative example, then click Enhance
+</Callout>
+
+## Model — the brain
+
+Pick which LLM runs the agent and tune the context budget.
+
+### Model picker
+
+The dropdown lists every model your team has access to. Common picks:
+
+- For **Standard agents**: GPT-4o, GPT-4o-mini, Claude Sonnet, Gemini Pro
+- For **Realtime Voice agents**: Gemini Live, GPT-realtime variants
+
+The dropdown shows a **Total count** badge with how many models you can pick from. The list is filtered by your agent mode — Realtime Voice only shows realtime-capable models.
+
+<Callout type="info">
+**Don't change models for no reason.** Models behave differently with the same prompt. If your agent is working well on its current model, leave it. Switch only when you have a specific problem (too slow, hallucinating, missing context) and a hypothesis that a different model would help.
+</Callout>
+
+### History configuration
+
+Controls how much of the conversation the agent remembers.
 
 | Setting | What it does | Default |
 |---|---|---|
-| **Trigger tokens** | When the total context reaches this token count, AIDA starts trimming older messages | 15,000 |
+| **Trigger tokens** | When the context reaches this size, AIDA starts trimming older messages | 15,000 |
 | **Target tokens** | After trimming, the context is shrunk down to this size | 10,000 |
 
-<Callout type="info">
-  When the context reaches the **Trigger** limit, AIDA automatically removes older conversation data until only the most recent **Target** tokens remain. This keeps the agent responsive even in very long conversations.
-</Callout>
-
-## Tools
-
-Add external tools and integrations to extend your agent's capabilities.
-
-
-The Tools tab is where you plug your agent into the outside world — APIs, databases, knowledge bases, and more. Tools configured for your team appear in the **search and add tools** dropdown.
-
-### Adding a tool
-
-Click the **+** button next to the search field to open the **Add Tools** dialog.
-
-
-**Fields:**
-
-| Field | Description |
-|---|---|
-| **Tool Type** | `API Tool`, `KB Tool`, `Table Tool`, `File Tool`, `SQL Tool`, `Webpage Tool` |
-| **Tool Name** | Short identifier the agent uses to reference this tool |
-| **Description** | What the tool does — helps the agent decide when to call it |
-| **Method** | For API tools: `GET`, `POST`, etc. |
-| **URL** | For API tools: the endpoint |
-| **Response Type** | How to parse the response (`Text`, `JSON`, etc.) |
-| **Timeout** | Max seconds to wait before giving up (default `60`) |
-
-Click **Save** to add the tool. It immediately appears in the agent's available tool list.
+Trimming happens automatically — you don't see it during a session. But you might notice the agent "forgetting" early-conversation details. If that bothers you, raise both numbers. The trade-off is cost: more context = more tokens = more dollars per conversation.
 
 <Callout>
-  For the complete setup reference — including KB, Table, File, SQL, and Webpage tool configs — see [Data & Tool Integrations](/integrations/data-tools).
+**What counts toward tokens?.** Every user message, every agent reply, every tool call, and every chunk the KB returns counts. Long retrieved-document chunks can balloon a conversation's token count fast.
 </Callout>
 
-### Managing tools
+## Tools — what the agent can do
 
-- **Search and add tools** — the dropdown lets you search by name for existing tools configured at the team level
-- **Select/deselect** — agents can pick from the team tool library, so the same tool can be reused across agents
-- Tools added here are available to the agent at runtime — the LLM decides when to call each one based on the description and user intent
+The Tools tab is where you plug the agent into the real world.
 
-## Voice
+### Three tool types
 
-Configure speech-to-text and text-to-speech settings for voice interactions.
+| Tool type | What it does | Example |
+|---|---|---|
+| **KB Tool** | Searches an indexed Knowledge Base for relevant content | "Looking up our return policy…" |
+| **HTTP Tool** | Calls any REST API your team has access to | "Checking your order status…" |
+| **Flow Tool** | Delegates to an AIDA Flow — useful for multi-step workflows | "Booking your appointment…" |
 
+The wizard auto-attaches a KB Tool if you supplied a website URL. To add more tools, click **+** next to the Search and add tools dropdown.
 
-**Voice**
+### Configuring a tool
 
-The TTS voice the agent speaks with. Default from the wizard is `Puck`. Click the voice chip to change it — each model supports a different set of voices.
+For each attached tool, you can edit:
 
-**Silence Timeout**
+- **Name** — what shows in the tool list internally.
+- **Description** — what the LLM reads to decide whether to call this tool. **This matters more than anything else**. Be specific: not "Search the docs" but "Answer questions about Acme Coffee's hours, locations, menu, and ingredients."
+- **Announce Before Tool Call** *(toggle)* — when on, the agent says something like "Let me look that up for you…" before the tool runs. Custom announcements per tool are supported. Useful for voice agents to fill awkward latency.
+- **Parameters** — what the agent needs to know before calling. For KB Tools: top-k, search method, filters. For HTTP Tools: which user-provided values map to which API fields.
 
-How long (in milliseconds) the agent waits after the user stops speaking before replying. Default is `300`. Lower values make the agent feel snappier; higher values reduce the chance of interrupting a user mid-thought.
-
-### Barge In Controls
-
-Let users interrupt the agent while it's responding. Two independent toggles:
-
-| Toggle | Effect when ON |
-|---|---|
-| **Agent Responses** | User can speak over the agent mid-response — the agent stops and listens |
-| **Platform Messages** | User can interrupt platform-level announcements (hold music, disclaimers, etc.) |
-
-<Callout>
-  For conversational agents, leaving **Agent Responses** on is usually the right call — it makes the agent feel natural instead of stiff. Leave **Platform Messages** off unless you have a specific reason to allow interruption of mandatory disclaimers.
+<Callout type="warning">
+**If you change a tool's description, re-test.** The agent's decision to call a tool is entirely driven by the description. Even small changes can flip its behavior.
 </Callout>
 
-## Language
+### Why this beats intents + actions
 
-Configure language preferences and control which languages your agent understands and speaks.
+In the old intent-based world, you'd wire a flow or an API call as an "action" inside a specific intent. The bot only ran the action if the classifier matched that exact intent.
 
+In the agent world, tools are first-class. The agent reads the description and decides on its own whether the user's question matches. This is why agents handle the long tail of phrasings that intent classifiers always struggled with.
 
-**Language Control**
+## Voice (Realtime Voice only)
 
-The master toggle. When ON, the agent enforces the language settings below (translates user input, restricts responses to supported languages). When OFF, the agent uses whatever language the underlying model produces.
+Configures how the agent sounds.
 
-**Primary Languages**
+- **Voice name** — pick from the provider's catalog. Different providers have different voice options.
+- **TTS provider** — the speech-synthesis engine. Common picks: Soniox, Azure, ElevenLabs, native Realtime models.
+- **Denoiser engine** — Aicoustics or Krisp. Both clean up background noise from the user's audio; pick whichever sounds best to your team in testing.
+- **Audio codec** — usually G.711 µ-law for phone calls (PSTN), Opus for VoIP. AIDA defaults match your channel.
 
-The default language(s) the agent speaks. Seeded from the wizard with your Step 2 selection. You can add more primary languages via the **Choose a language…** dropdown.
+## Language (Realtime Voice only)
 
-**Supported Languages**
+Add languages the agent should recognize and speak.
 
-Additional languages the agent recognizes and can respond in. Use this for multilingual deployments where users might write in any of several languages but you want the agent to respond appropriately.
+- Toggle each language on or off.
+- Each language has its own voice override — useful when your preferred English voice doesn't speak Spanish well.
+
+The runtime picks a language at call start based on the channel hint, the user's stored preference, or auto-detection from the first sentence.
+
+## Security — PII and guardrails
+
+A small sidebar surface that opens when needed.
+
+- **PII** *(always available)* — configure what counts as personally identifiable information (names, phone numbers, payment info), what to mask it with, and whether logs store raw or masked content. **Turn this on before going live in regulated industries**.
+- **Guardrails** *(if your team has them enabled)* — content filters for toxic language, off-topic deflection, refusal rules. Ask your Enterprise Bot account team to enable if you need them.
+
+## Saving and publishing
+
+Each tab has its own **Save** button. Some changes (prompt edits, tool descriptions) take effect on the next user message. Others (model swap, voice swap) require an explicit publish — the panel will tell you which.
 
 <Callout type="info">
-  Primary vs. Supported:
-  - **Primary** — the agent defaults to these languages when starting a conversation
-  - **Supported** — the agent will follow the user's lead and switch if they write in one of these
+**Save often.** Edits don't persist until you click Save. If you navigate away with unsaved changes, AIDA prompts you to confirm.
 </Callout>
 
-## Publishing
+## Who can edit Agent Configuration
 
-The **Publish** button in the top-right commits your changes to the live agent. Click the dropdown arrow next to it to publish to a specific environment if you have multiple (staging, production).
-
-The **Talk to assistant** button launches a quick test chat so you can validate changes before publishing.
-
-## Related pages
-
-| Task | Where |
+| Role | Access |
 |---|---|
-| Build a brand-new agent | [Creating Your First Agent](/getting-started/first-bot) |
-| Configure advanced tools (KB, SQL, etc.) | [Data & Tool Integrations](/integrations/data-tools) |
-| Deploy to web / voice / WhatsApp | [Channels](/channels) |
-| Understand the Classifier (Legacy) | [Bot Settings → Classifier](/bot-settings/classifier) |
+| Team Owner, Manager, AIDA Admin | Full read/write on every tab |
+| AIDA User | Read/write on Prompts and Tools; read-only on Model and Voice |
+| AIDA Dashboard | Read-only |
+
+## Common pitfalls
+
+| Pitfall | Fix |
+|---|---|
+| Agent keeps making things up | Add a guardrail to the prompt: *"Only answer from the retrieved context. If you don't know, say so."* Re-run Enhance prompt |
+| Agent calls the wrong tool | Make every tool's description more specific and non-overlapping |
+| Agent forgets the conversation halfway | Raise the History Configuration Trigger/Target tokens |
+| Agent's tone feels off | Be explicit in the prompt: *"Be formal" / "Be warm and casual" / "Keep answers short"* |
+| Realtime Voice has long pauses | Try a smaller realtime model or enable Announce-Before-Tool-Call to cover latency |
+
+## What's next?
+
+| If you want to… | Go to |
+|---|---|
+| Add a knowledge base or HTTP tool | [Data & Tools](/integrations/data-tools) |
+| Build a flow to attach as a tool | [Flows Basics](/integrations/flows-basics) |
+| Publish the agent on a channel | [Channels](/channels) |
+| Watch conversations live | [Live Data](/analytics/live-data) |
+| Get alerted when token usage spikes | [Alerts & Monitoring](/alerts-monitoring) |
+| Migrate an old intent-based bot to this agent | [Intents & Entities (Legacy) → Migration path](/intents-entities#migration-path-how-to-move-an-intent-based-bot-to-an-agent) |

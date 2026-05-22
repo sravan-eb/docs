@@ -1,9 +1,9 @@
 ---
-title: API & Services
-description: Enable and manage the APIs exposed by AIDA for your bots.
+title: "API & Services"
+description: "The **API & Services** page lets team admins toggle individual AI services on or off for the bots in the team, and view the API keys you need to integrate them with external systems."
 ---
 
-import { Callout, Steps } from 'nextra/components'
+import { Callout } from 'nextra/components'
 
 # API & Services
 
@@ -13,79 +13,71 @@ Access it through the Accounts page. Available to **Team Owner** and **Manager**
 
 ## Available services
 
-| Service | Purpose |
-|---|---|
-| **LLM Service** | General-purpose LLM calls for bot responses |
-| **LLM Classifier** | ML-based intent classification |
-| **LLM NES** | Named entity search |
-| **LLM Lab** | Experiment workspace for prompt and model tuning |
-| **LLM Summarizer** | Summarize long user inputs or documents |
-| **Text Generator** | Generate free-form text for specific intents |
-| **RAG Service** | Retrieval-augmented generation for DocBrain |
-| **LLM Insights** | AI-driven analytics over conversations |
-| **Agent Service** | Enable agent handoff workflows |
-| **PDF Extractor** | Extract text from uploaded PDFs for DocBrain |
+| Service            | Purpose                                          |
+|--------------------|--------------------------------------------------|
+| **LLM Service**    | General-purpose LLM calls for bot responses      |
+| **LLM Classifier** | ML-based intent classification                   |
+| **LLM NES**        | Named entity search                              |
+| **LLM Lab**        | Experiment workspace for prompt and model tuning |
+| **LLM Summarizer** | Summarize long user inputs or documents          |
+| **Text Generator** | Generate free-form text for specific intents     |
+| **RAG Service**    | Retrieval-augmented generation for DocBrain      |
+| **LLM Insights**   | AI-driven analytics over conversations           |
+| **Agent Service**  | Enable agent handoff workflows                   |
+| **PDF Extractor**  | Extract text from uploaded PDFs for DocBrain     |
 
 ## Enabling a service
 
-<Steps>
+1. **Open API & Services.**
 
-### Open API & Services
+    Navigate to **Accounts → API & Services**.
 
-Navigate to **Accounts → API & Services**.
+2. **Select the service.**
 
-### Select the service
+    Click the service you want to enable.
 
-Click the service you want to enable.
+3. **Toggle it on.**
 
-### Toggle it on
+    Turn the service toggle **ON**.
 
-Turn the service toggle **ON**.
+4. **Generate and enter OTP.**
 
-### Generate and enter OTP
+    Click **Generate OTP** — a code is emailed to the Team Owner. Enter it in the field.
 
-Click **Generate OTP** — a code is emailed to the Team Owner. Enter it in the field.
+5. **Confirm.**
 
-### Confirm
-
-Click **Confirm**. An API Key dialog appears with a copy icon — copy the key to your clipboard.
-
-</Steps>
+    Click **Confirm**. An API Key dialog appears with a copy icon — copy the key to your clipboard.
 
 <Callout type="warning">
-  **OTP confirmation is required** for every enable/disable action. Make sure your Team Owner has email access before starting.
+**OTP confirmation is required** for every enable/disable action. Make sure your Team Owner has email access before starting.
 </Callout>
 
 ## Disabling a service
 
-<Steps>
+1. **Open API & Services.**
 
-### Open API & Services
+    Navigate to the page and find the active service.
 
-Navigate to the page and find the active service.
+2. **Open the menu.**
 
-### Open the menu
+    Click the **[…]** (ellipses) next to the service.
 
-Click the **[...]** (ellipses) next to the service.
+3. **Toggle Disable.**
 
-### Toggle Disable
+    Select **Disable** from the menu.
 
-Select **Disable** from the menu.
+4. **Confirm with OTP.**
 
-### Confirm with OTP
-
-Same OTP flow as enabling — Generate OTP, enter, Confirm.
-
-</Steps>
+    Same OTP flow as enabling — Generate OTP, enter, Confirm.
 
 ## Viewing an existing API key
 
-1. Go to the **API & Services** page.
-2. Click the **Key** link of the active service you want to view.
-3. Copy the key with the copy icon.
+1.  Go to the **API & Services** page.
+2.  Click the **Key** link of the active service you want to view.
+3.  Copy the key with the copy icon.
 
-<Callout>
-  API keys are secrets. Store them in a password manager or your infrastructure's secret store — not in source code or shared docs.
+<Callout type="info">
+API keys are secrets. Store them in a password manager or your infrastructure’s secret store — not in source code or shared docs.
 </Callout>
 
 ## Learning more about a service

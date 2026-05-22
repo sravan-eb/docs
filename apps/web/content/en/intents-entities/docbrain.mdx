@@ -1,17 +1,17 @@
 ---
-title: DocBrain
-description: Answer questions directly from documents using AIDA's RAG-powered knowledge base.
+title: "DocBrain"
+description: "<Callout type='warning'> **DocBrain is still supported, but stop attaching it to intents.** **DocBrain itself is not deprecated** — it's the retrieval (RAG) layer that powers knowledge-base answers."
 ---
 
-import { Callout, Steps } from 'nextra/components'
+import { Callout } from 'nextra/components'
 
 # DocBrain
 
-<Callout type="info">
-  **DocBrain is still supported.** DocBrain is the retrieval layer for both legacy intent bots *and* new agents — new agents use DocBrain via the [KB Tool](/integrations/data-tools#kb-knowledge-base-tool). This page documents DocBrain attached to intents; for the agent-based flow, see [Data & Tool Integrations](/integrations/data-tools).
+<Callout type="warning">
+**DocBrain is still supported, but stop attaching it to intents.** **DocBrain itself is not deprecated** — it's the retrieval (RAG) layer that powers knowledge-base answers. What's deprecated is attaching DocBrain *inside an intent*. In the agent model, the same DocBrain is reached through a **KB Tool** — see [Data & Tools → KB Tool](/integrations/data-tools#kb-tool). This page documents the legacy intent-attachment path; use it only for legacy bots.
 </Callout>
 
-DocBrain lets your bot answer questions based on documents you've indexed — FAQs, manuals, policy PDFs, web pages. Instead of building every response by hand, you upload the source material and DocBrain handles retrieval and summarization.
+DocBrain lets your bot answer questions based on documents you’ve indexed — FAQs, manuals, policy PDFs, web pages. Instead of building every response by hand, you upload the source material and DocBrain handles retrieval and summarization.
 
 ## When to use DocBrain
 
@@ -23,7 +23,7 @@ Use DocBrain when:
 
 Use classic [Intents](/intents-entities/intents) when:
 
-- The user's goal leads to a specific action (booking, account update, escalation).
+- The user’s goal leads to a specific action (booking, account update, escalation).
 - You need to collect structured information with [Parameters](/intents-entities/triggers-parameters#parameters).
 
 You can mix both in the same bot — intents for transactional flows, DocBrain for knowledge lookups.
@@ -36,32 +36,29 @@ The easiest way is during bot creation. See [Creating Your First Bot](/getting-s
 
 You can also attach DocBrain to a single intent as an action:
 
-<Steps>
+1. **Open the intent.**
 
-### Open the intent
+    Navigate to the Intents page and open the intent you want to power with DocBrain.
 
-Navigate to the Intents page and open the intent you want to power with DocBrain.
+2. **Switch to the Response tab.**
 
-### Switch to the Response tab
+    Click the **Response** tab.
 
-Click the **Response** tab.
+3. **Add a DocBrain action.**
 
-### Add a DocBrain action
+    Under Action, select **DocBrain**. You can either:
 
-Under Action, select **DocBrain**. You can either:
-- Link an **existing DocBrain** (filtered to ones matching your bot's language), or
-- **Create a new DocBrain** — this redirects to the Create DocBrain page where you can configure it and click **Start indexing**.
+    - Link an **existing DocBrain** (filtered to ones matching your bot’s language), or
+    - **Create a new DocBrain** — this redirects to the Create DocBrain page where you can configure it and click **Start indexing**.
 
-### Add triggers for the questions
+4. **Add triggers for the questions.**
 
-Go back to the Triggers tab and add example questions users might ask about the indexed documents. The bot will match these triggers and fetch a DocBrain response at Go-Live.
-
-</Steps>
+    Go back to the Triggers tab and add example questions users might ask about the indexed documents. The bot will match these triggers and fetch a DocBrain response at Go-Live.
 
 ## RAG configuration
 
 Advanced DocBrain settings — prompt templates, retrieval parameters, language model selection — are managed under **Bot Settings → RAGForge**, available only for DocBrain bots. See [Bot Settings](/bot-settings) for the full configuration guide.
 
-<Callout>
-  DocBrain responses rely on indexed content. If a question has no matching content, DocBrain returns a fallback response. Keep your indexed material up-to-date for reliable answers.
+<Callout type="info">
+DocBrain responses rely on indexed content. If a question has no matching content, DocBrain returns a fallback response. Keep your indexed material up-to-date for reliable answers.
 </Callout>

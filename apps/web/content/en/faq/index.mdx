@@ -1,39 +1,135 @@
 ---
-title: Frequently Asked Questions
-description: Quick answers to common questions about AIDA.
+title: "Frequently Asked Questions"
+description: "Quick answers to the questions we hear most. If you don't see what you need, head to [Troubleshooting](/troubleshooting/index) or contact your Enterprise Bot account team."
 ---
 
 import { Callout } from 'nextra/components'
 
 # Frequently Asked Questions
 
+Quick answers to the questions we hear most. If you don't see what you need, head to [Troubleshooting](/troubleshooting/index) or contact your Enterprise Bot account team.
+
+---
+
 ## About AIDA
 
 ### What is AIDA?
 
-AIDA — Artificial Intelligence Digital Assistance — is a platform for building AI **agents** that handle real customer conversations. An agent combines a system prompt, a connected set of tools (APIs, knowledge bases, databases), and an LLM. Agents can be deployed on websites, voice channels (AudioCodes), and WhatsApp. AIDA also includes **Flows** — a visual builder for complex multi-step automation.
+AIDA is a platform for building **AI agents** that handle real customer conversations — on websites, on WhatsApp, on the phone, and inside ticketing systems like Zendesk and Salesforce.
 
-### Are intents still supported?
+An agent is three things stitched together:
 
-Intents, triggers, and entities are **deprecated and will be phased out by end of 2026**. Existing intent-based bots continue to work, but:
+- **A system prompt** — written instructions that tell the agent who it is and how to behave.
+- **A model** — the LLM doing the thinking (GPT-4o, Claude, Gemini Live, etc.).
+- **Tools** — optional capabilities for reaching the outside world (search a knowledge base, call an API, run a flow).
 
-- All **new bots** should be built using the [Agent wizard](/getting-started/first-bot)
-- If you're maintaining a legacy bot, see [Intents & Entities (Legacy)](/intents-entities)
-- Migration guidance: prompts replace intents, tool calling replaces triggers + parameters, the LLM replaces entity extraction
+For multi-step automations like "look up the order, check stock, schedule a return", AIDA also gives you **Flows** — a visual workflow builder.
 
-### What's an agent made of?
+### Do I need to be technical to use AIDA?
 
-Three things:
+No. The Agent wizard creates a working bot in three steps, mostly by asking you to describe what you want the bot to do in plain English. You'll only need a developer if you want to call your own APIs from a flow.
 
-1. **Prompts** — the welcome prompt users see and the system prompt (Instructions/Prompt) that steers behavior
-2. **Tools** — optional external capabilities (API, KB, Table, File, SQL, Webpage)
-3. **Model** — the underlying LLM (Gemini Live, GPT-realtime variants, etc.)
+### Are intents and entities still supported?
 
-Configure all three from [Agent Configuration](/bot-settings/agent-configuration).
+<Callout type="warning">
+**Short answer: yes, but you shouldn't use them for new work..** **Intents, gambits, entities, and the surrounding training tooling are deprecated and will be phased out by end of 2026.** Existing intent-based bots continue to work, but every new bot should be built as an agent.
+</Callout>
 
-### What roles are available?
+If you're building a new bot, [start here](/getting-started/first-bot) — skip intents entirely.
 
-Eight roles: Team Owner, Manager, AIDA Admin, AIDA User, AIDA Dashboard, AIDA LLM Lab Admin, API & Services, and Migrations. The full table is on the [Getting Started overview](/getting-started).
+If you're maintaining a legacy intent-based bot, see [Intents & Entities (Legacy)](/intents-entities/index). It also has a step-by-step [migration path](/intents-entities/index#migration-path-how-to-move-an-intent-based-bot-to-an-agent) for moving an existing bot to the agent model.
+
+### What's the difference between an agent and a bot?
+
+In the AIDA world, "bot" can mean either the legacy intent-based model or the modern agent model. We're moving toward calling everything an **agent**. If you see "bot" in the docs or UI, it usually means the agent.
+
+### Do agents really not need training data?
+
+Correct — and this is the biggest change from the legacy stack. An agent reads the system prompt and figures out what to do from there. You don't author training phrases or example utterances. If the agent makes mistakes, you fix them by editing the prompt or sharpening a tool's description — not by adding training data.
+
+---
+
+## Building your first agent
+
+### How long does it take to set up a basic agent?
+
+About **10 minutes** from sign-in to a live test. Full walkthrough: [Creating Your First Agent](/getting-started/first-bot).
+
+### What if I don't have a website to crawl?
+
+That's fine — the website URL is optional. You can build an agent that answers from its system prompt alone, then add a Knowledge Base later if you want.
+
+You can also add documents (PDFs, FAQs, plain text) directly to a Knowledge Base from the **Knowledge Bases** page without crawling anything.
+
+### Can the agent answer questions in multiple languages?
+
+Yes. Pick the primary language in the wizard, then add more from the **Language** tab in Agent Configuration. The LLM handles translation natively — you don't author content per language.
+
+For voice agents, each language can have its own voice override.
+
+### Can I see the agent in action before publishing?
+
+Yes. Step 3 of the wizard is a live test console. You can also reopen the test from the agent's Configuration panel any time.
+
+---
+
+## Knowledge Bases
+
+### What kinds of sources can I add?
+
+- **Websites** (single page or a full crawl)
+- **PDFs**
+- **FAQ pairs** (one question, one answer)
+- **CSV files**
+- **Plain text**
+
+### How fresh is the knowledge base?
+
+Whatever you indexed at the time of indexing. Static documents stay static. For sources that change (a public price list, a help center), you can attach a **scheduler** to re-index on a cadence — daily, weekly, or monthly. You can also click **Re-index** manually any time.
+
+### Why is my agent saying "I don't know" about questions I know are in the documents?
+
+A few possibilities:
+
+- **Indexing isn't finished yet.** Indexing happens asynchronously. Check the KB status — wait until it says `ready`.
+- **The chunks aren't matching.** Try increasing **Top-K** on the KB Tool from 5 to 10, or switching the search method from `vector` to `hybrid`.
+- **The wording is too different.** Sometimes the indexed document phrases the answer one way and the user asks in completely different words. Add the missing phrasing to the source content.
+
+Full diagnostic: [Integration Issues → KB / DocBrain](/troubleshooting/integration-issues#kb--docbrain-returns-wrong-or-no-answer).
+
+### Is DocBrain deprecated?
+
+No. **DocBrain itself is alive and well.** What's deprecated is *attaching DocBrain inside a legacy intent*. In the agent model, you reach the same DocBrain through a [KB Tool](/integrations/data-tools#kb-tool).
+
+---
+
+## Channels
+
+### Where can I publish my agent?
+
+| Channel | What it is |
+|---|---|
+| **Web** | Embeddable chat widget on your website |
+| **WhatsApp** | Through the official WhatsApp Business API |
+| **Voice** | Phone calls (PSTN/SIP, via AudioCodes) |
+| **Genesys** | Hand off to a Genesys Cloud agent queue |
+| **Salesforce** | Hand off to Service Cloud and create cases |
+| **Zendesk** | Hand off to Zendesk Messaging and create tickets |
+| **API Services** | Headless integration — your own UI or backend talks to AIDA over HTTP |
+
+Full setup guides: [Channels](/channels/index).
+
+### Can one agent run on multiple channels?
+
+Yes. Channels are independent toggles. The same agent can serve web chat, WhatsApp, and voice all at once. Conversations are tagged with the channel so analytics differentiates them.
+
+### How do I embed the chat widget on a website?
+
+Generate a script from **Bot Settings → Go Live → Web**, paste it into your site's HTML before `</body>`. The available channels are documented under [Channels](/channels).
+
+### Can the agent transfer to a human agent?
+
+Yes — via the **Speak to an Agent** flow node. Configure it to route to Genesys, Salesforce, Zendesk, or your own helpdesk through a webhook. See [AI Agents → Speak to an Agent](/integrations/ai-agents#speak-to-an-agent).
 
 ---
 
@@ -41,124 +137,104 @@ Eight roles: Team Owner, Manager, AIDA Admin, AIDA User, AIDA Dashboard, AIDA LL
 
 ### How do I reset my password?
 
-From the Login screen, click **[Forgot Password]**, enter your email, and follow the reset link we send. Once logged in, you can also change your password from **Profile settings → Account → Edit**. See [Profile & Password](/account-admin/profile).
+Click **Forgot Password** on the sign-in screen, enter your email, follow the link. Full troubleshooting: [Login Issues](/troubleshooting/login-issues).
 
 ### Why was my account locked?
 
-After **5 failed login attempts**, AIDA locks your account for **30 minutes**. Wait for the window to pass, or ask your Team Owner to adjust the lockout policy from [Team Settings → Security](/account-admin/team-settings#account-lockout-policy).
-
-### Can I change my email address?
-
-No — your email is your account identifier and can't be changed. You can edit your first and last name on the Profile page.
+AIDA locks accounts after **5 failed sign-in attempts**, for **30 minutes**. Both numbers are configurable per team — your Team Owner can adjust them in [Team Settings → Security](/account-admin/team-settings).
 
 ### Can I belong to multiple teams?
 
-Yes. If you're a member of multiple teams, you land on a Team Selection page after login. You can also switch teams from the profile dropdown without logging out.
+Yes. When you sign in, AIDA shows a team-selection screen. You can switch teams later from the avatar dropdown without signing out.
 
 ### How do I invite someone to my team?
 
-Team Owners, Managers, and AIDA Admins can invite users from **User Rights → Invite**. Full steps: [Users & Permissions](/account-admin/users-permissions#inviting-a-new-user).
+Team Owners, Managers, and AIDA Admins can invite from [Users & Permissions → Inviting a new user](/account-admin/users-permissions#inviting-a-new-user).
 
 ### How do I transfer team ownership?
 
-Only the current Team Owner can initiate a transfer to a Manager. It's done via **User Rights → [Transfer Ownership]** with an OTP verification. See [Users & Permissions](/account-admin/users-permissions#transferring-team-ownership).
+Only the current Team Owner can transfer, and only to a Manager. The process requires a one-time password sent to the current Owner's email. See [Transferring team ownership](/account-admin/users-permissions#transferring-team-ownership).
+
+### Can I change my email address?
+
+No — your email is your account identifier. You can change your first and last name on the [Profile page](/account-admin/profile).
 
 ---
 
-## Bot building
+## Costs & billing
 
-### Should I use DocBrain or Intents & Entities?
+### Where do I see my plan and quotas?
 
-- Use **Intents & Entities** for transactional flows where the user needs to accomplish a specific task.
-- Use **DocBrain** when you have a large corpus of documentation and want the bot to answer open-ended questions from it.
-- You can mix both in the same bot.
+[Team Settings → Contract details](/account-admin/team-settings). The view is read-only; contact your Enterprise Bot account team to change.
 
-### What's the Classifier and should I enable it?
+### How do I get notified before I hit a quota?
 
-The Classifier is the ML engine that matches user messages to intents. It's **disabled by default** for new bots. Enable it from [Bot Settings → Classifier](/bot-settings/classifier) once you have 5+ intents and 50+ triggers per intent.
+Set up a [Quota threshold alert](/alerts-monitoring/alerts#quota-threshold-alerts) in Pulse — pick the metric, set the percent or count threshold, choose an email template and recipients.
 
-### How many triggers do I need per intent?
+### How do I see how many tokens my agent is consuming?
 
-At least **50 triggers per intent** for reliable ML classification. Triggers can be long or short — what matters is realistic phrasing.
+For team-level rollups, use [Reports & Insights](/analytics/reports-insights). For per-agent and per-model drill-down, use the [Token Usage dashboard](/alerts-monitoring/token-usage).
 
-### Can I import triggers in bulk?
+### What counts as a token?
 
-Yes. On an intent, click **[Import triggers]** and upload a CSV. To import for multiple intents at once, use the dropdown next to **[Add]** on the Intents list and upload a multi-intent CSV.
-
-### Can I export my triggers?
-
-Yes, via **[Export triggers]** on an intent — only visible to AIDA Admin and Team Owner. For entities, use **[Export Sub-entities]** on the Entities page (restricted to SSE Admin and Team Owner).
-
-### How do I make my bot multilingual?
-
-Open [Bot Settings → Multilingual](/bot-settings/multilingual) and toggle **User Query** and/or **Response**. Multilingual is available to Admin, Team Owner, and Manager roles, and requires OTP confirmation to enable.
+A rough rule of thumb: 1 token = ~4 characters of English. AIDA tracks **input tokens** (what your agent sends to the LLM, including the prompt and retrieved context), **output tokens** (what the LLM generates), and **audio tokens** (for realtime voice).
 
 ---
 
-## Channels
+## Migrating an old intent-based bot
 
-### What channels does AIDA support?
+### Should I migrate?
 
-Three built-in channels: **Web & App**, **Voice** (AudioCodes), and **WhatsApp**. See [Channels](/channels) for setup guides. For connecting to external systems (CRMs, databases, APIs), see [Integrations (Flows)](/integrations).
+Yes — eventually. Existing intent bots will be phased out by end of 2026. Migrating sooner means:
 
-### How do I embed the chatbot on my website?
+- **Less maintenance** — no more training phrase upkeep.
+- **Better answers** — the agent handles unseen phrasings out of the box.
+- **Easier multilingual** — no per-language authoring.
+- **Cleaner tool integration** — tools are first-class, not bolted into intents.
 
-Open **Go Live → Web/Apps → Show script** and paste the JavaScript snippet into your site's HTML. Full guide: [Web & App Channel](/channels/salesforce).
+### How hard is the migration?
 
-### Can I have the same bot deployed in multiple languages on a website?
+For most bots, **one focused day**. Here's the rough outline:
 
-Yes — use **Multi-Build Sources** under Go-Live. You add a source per language, and each gets its own URL with a `?source=SourceName` query param for analytics attribution.
+1. Write the agent's system prompt by describing what your intent collection does.
+2. Attach the same Knowledge Base to the new agent as a KB Tool.
+3. Replace each flow-via-intent action with a Flow Tool on the agent.
+4. Replace HTTP actions with HTTP Tools.
+5. Test side-by-side, then repoint the channels.
 
-### What happens if I turn off a channel?
+Full guide: [Intents & Entities (Legacy) → Migration path](/intents-entities/index#migration-path-how-to-move-an-intent-based-bot-to-an-agent).
 
-- **Web/App:** Existing sessions continue until the page reloads. New sessions won't load the chat widget.
-- **Voice:** Existing calls proceed normally. New calls are disconnected with an offline message.
-- **WhatsApp:** Existing sessions continue; new messages get the offline auto-reply.
+### Can I get help with the migration?
 
----
+Yes — contact your Enterprise Bot account team. We have a migration template and have walked many teams through it.
 
-## Analytics & training
+### What about my analytics history?
 
-### What is Intent accuracy?
-
-```
-Intent accuracy = Validated ÷ (Validated + Configured) × 100
-```
-
-It measures how often the classifier got it right on queries you've reviewed. Ignored queries don't count. See [Train Conversations](/intents-entities/train-conversations).
-
-### Where can I see how many users are escalating to agents?
-
-On the Analytics page. The metric is **Sessions with Agent Request %**, calculated as unique agent requests ÷ real conversations × 100. See [Reports & Insights](/analytics/reports-insights#sessions-with-agent-request-).
-
-### Can I export analytics data?
-
-Yes — the **Download** button on reports exports query logs to Excel. You can filter by source, channel, and date range before exporting.
+Conversation logs and analytics persist independently of the bot configuration. Your historical numbers stay queryable even after you switch the channel to a new agent.
 
 ---
 
-## Migration & admin
+## Operations
 
-### How do I migrate a bot between environments?
+### How do I move a bot from staging to production?
 
-Go to **Team Configs → Migration → Create**, enter the source team's access token, Team ID, and bot ID, choose the artifact type, and click **Initiate Migration**. Full guide: [Migration](/account-admin/migration).
+Use the [Migration tool](/account-admin/migration). Export from source, import in target. After import, re-index any KBs and rewire channel keys.
 
-### What can I migrate?
+### Where are audit logs?
 
-Bots, BotForge configs, Company Templates, DocBrain, Flows, KB Forge, RAG Forge, and Tags & Templates.
+AIDA emits audit events for every meaningful action (bot create/delete, role change, KB delete, ownership transfer). There's no in-app viewer — events are queryable through your team's logging platform. Ask your Enterprise Bot account team if you don't know where your logs land.
 
-### Why did my migration fail?
+### How long are conversation transcripts kept?
 
-Common errors: **Invalid access token** (wrong or missing token), **Invalid Team ID**, **Not a valid source id** (bot doesn't exist), or **Source data not found** (bot exists but not in that team). Check the Migration page and your email for the exact error.
+Full transcripts are queryable for **90 days** by default. Older transcripts are archived to cold storage and aren't reachable through deep links, but they're retained for your contract's retention period — request an export via your account team.
 
 ---
 
-## Troubleshooting
+## Something not covered here?
 
-### My bot is giving wrong answers — what do I do?
-
-Open **Train conversation** and filter to **Unhandled requests** or sessions with low feedback ratings. Use **Configure** to assign queries to the right intent, or **Validate** where the bot got it right. Over time this improves accuracy. Full guide: [Bot Quality & Training](/troubleshooting/call-quality).
-
-### My bot classifies everything as Fallback
-
-Most likely the Classifier is disabled. Enable it from [Bot Settings → Classifier](/bot-settings/classifier).
+| If you want to… | Go to |
+|---|---|
+| Build your first agent | [Creating Your First Agent](/getting-started/first-bot) |
+| Fix a specific problem | [Troubleshooting](/troubleshooting/index) |
+| Set up alerts on usage | [Alerts & Monitoring](/alerts-monitoring/index) |
+| Talk to a human | Contact your Enterprise Bot account team |

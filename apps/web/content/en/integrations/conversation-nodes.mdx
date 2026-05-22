@@ -1,6 +1,6 @@
 ---
-title: Conversation nodes
-description: Use Ask User, Gallery Card, Form Card, Picture Card, Speak to an Agent, Suggestion, Video Card, and LLM Classifier to collect input and render rich conversational UI.
+title: "Conversation nodes"
+description: "Conversation nodes — shown as **Conv** in the palette — drive the visible back-and-forth of the conversation."
 ---
 
 import { Callout } from 'nextra/components'
@@ -11,16 +11,16 @@ Conversation nodes — shown as **Conv** in the palette — drive the visible ba
 
 **In this article**
 
-- [Before you begin](#before-you-begin)
-- [Ask User node](#ask-user-node)
-- [Gallery Card node](#gallery-card-node)
-- [Form Card node](#form-card-node)
-- [Picture Card node](#picture-card-node)
-- [Speak to an Agent node](#speak-to-an-agent-node)
-- [Suggestion node](#suggestion-node)
-- [Video Card node](#video-card-node)
-- [LLM Classifier node](#llm-classifier-node)
-- [Related articles](#related-articles)
+- Before you begin
+- Ask User node
+- Gallery Card node
+- Form Card node
+- Picture Card node
+- Speak to an Agent node
+- Suggestion node
+- Video Card node
+- LLM Classifier node
+- Related articles
 
 ## Before you begin
 
@@ -68,18 +68,18 @@ Use the **Form Card** node to show a structured form inline in the chat. The use
 
 **Field types:**
 
-| Field | Use for |
-|---|---|
-| Header | Visual grouping |
-| TextField | Single-line text |
-| Email | Email addresses (validated automatically) |
-| Text Area | Multi-line text |
-| Date Picker | Dates |
-| Time Picker | Times |
-| Numeric | Numbers |
-| Dropdown select | Single choice from a list |
-| Checkbox group | Multiple choices |
-| Radio button | Single choice, with every option visible |
+| Field           | Use for                                   |
+|-----------------|-------------------------------------------|
+| Header          | Visual grouping                           |
+| TextField       | Single-line text                          |
+| Email           | Email addresses (validated automatically) |
+| Text Area       | Multi-line text                           |
+| Date Picker     | Dates                                     |
+| Time Picker     | Times                                     |
+| Numeric         | Numbers                                   |
+| Dropdown select | Single choice from a list                 |
+| Checkbox group  | Multiple choices                          |
+| Radio button    | Single choice, with every option visible  |
 
 Each **Action Button** supports a **Label**, **Validation text**, and **Help** text. The surrounding configuration includes the Message before card, Message after card, Mandatory message, and the Show text area toggle.
 
@@ -100,7 +100,7 @@ Use the **Picture Card** node to display one or more images with optional surrou
 
 ## Speak to an Agent node
 
-Use the **Speak to an Agent** node to hand the conversation off to a live agent using a suggestion chip. The text shown to the user adapts based on the live agent's availability status.
+Use the **Speak to an Agent** node to hand the conversation off to a live agent using a suggestion chip. The text shown to the user adapts based on the live agent’s availability status.
 
 **Fields:**
 
@@ -151,7 +151,7 @@ Use the **LLM Classifier** node to ask the user a question, classify their respo
 - **Show text area**
 
 <Callout type="warning">
-  **Important:** If you don't enable the fallback flow, the conversation terminates after **4 retries** with a default AIDA message. We recommend enabling the fallback flow on any classifier where you want graceful recovery from misclassification.
+**Important:** If you don’t enable the fallback flow, the conversation terminates after **4 retries** with a default AIDA message. We recommend enabling the fallback flow on any classifier where you want graceful recovery from misclassification.
 </Callout>
 
 ## Related articles

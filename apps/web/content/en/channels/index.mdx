@@ -1,23 +1,18 @@
 ---
-title: Channels Overview
-description: Publish your AIDA bot on the web, voice channels, or WhatsApp — and manage API access for external callers.
+title: "Channels"
+description: "Channels are where your bot actually talks to users. AIDA ships with three conversational channels plus a programmatic API surface."
 ---
 
-import { Callout, Cards } from 'nextra/components'
+import { Callout } from 'nextra/components'
 
 # Channels
 
 Channels are where your bot actually talks to users. AIDA ships with three conversational channels plus a programmatic API surface.
 
-<Cards>
-  <Cards.Card title="Web & App" href="/channels/salesforce" arrow />
-  <Cards.Card title="Voice (AudioCodes)" href="/channels/zendesk" arrow />
-  <Cards.Card title="WhatsApp" href="/channels/genesys" arrow />
-  <Cards.Card title="API & Services" href="/channels/api-services" arrow />
-</Cards>
+<a href="/channels/salesforce" class="x:group x:focus-visible:nextra-focus nextra-card x:flex x:flex-col x:justify-start x:overflow-hidden x:rounded-lg x:border x:border-gray-200 x:text-current x:no-underline x:dark:shadow-none x:hover:shadow-gray-100 x:dark:hover:shadow-none x:shadow-gray-100 x:active:shadow-sm x:active:shadow-gray-200 x:transition-all x:duration-200 x:hover:border-gray-300 x:bg-transparent x:shadow-sm x:dark:border-neutral-800 x:hover:bg-slate-50 x:hover:shadow-md x:dark:hover:border-neutral-700 x:dark:hover:bg-neutral-900"><span class="x:flex x:font-semibold x:items-center x:gap-2 x:p-4 x:text-gray-700 x:hover:text-gray-900 x:after:content-[&quot;→&quot;] x:after:transition-transform x:after:duration-75 x:group-hover:after:translate-x-0.5 x:group-focus:after:translate-x-0.5 x:dark:text-neutral-200 x:dark:hover:text-neutral-50" title="Web & App"><span class="_truncate">Web & App</span></span></a><a href="/channels/zendesk" class="x:group x:focus-visible:nextra-focus nextra-card x:flex x:flex-col x:justify-start x:overflow-hidden x:rounded-lg x:border x:border-gray-200 x:text-current x:no-underline x:dark:shadow-none x:hover:shadow-gray-100 x:dark:hover:shadow-none x:shadow-gray-100 x:active:shadow-sm x:active:shadow-gray-200 x:transition-all x:duration-200 x:hover:border-gray-300 x:bg-transparent x:shadow-sm x:dark:border-neutral-800 x:hover:bg-slate-50 x:hover:shadow-md x:dark:hover:border-neutral-700 x:dark:hover:bg-neutral-900"><span class="x:flex x:font-semibold x:items-center x:gap-2 x:p-4 x:text-gray-700 x:hover:text-gray-900 x:after:content-[&quot;→&quot;] x:after:transition-transform x:after:duration-75 x:group-hover:after:translate-x-0.5 x:group-focus:after:translate-x-0.5 x:dark:text-neutral-200 x:dark:hover:text-neutral-50" title="Voice (AudioCodes)"><span class="_truncate">Voice (AudioCodes)</span></span></a><a href="/channels/genesys" class="x:group x:focus-visible:nextra-focus nextra-card x:flex x:flex-col x:justify-start x:overflow-hidden x:rounded-lg x:border x:border-gray-200 x:text-current x:no-underline x:dark:shadow-none x:hover:shadow-gray-100 x:dark:hover:shadow-none x:shadow-gray-100 x:active:shadow-sm x:active:shadow-gray-200 x:transition-all x:duration-200 x:hover:border-gray-300 x:bg-transparent x:shadow-sm x:dark:border-neutral-800 x:hover:bg-slate-50 x:hover:shadow-md x:dark:hover:border-neutral-700 x:dark:hover:bg-neutral-900"><span class="x:flex x:font-semibold x:items-center x:gap-2 x:p-4 x:text-gray-700 x:hover:text-gray-900 x:after:content-[&quot;→&quot;] x:after:transition-transform x:after:duration-75 x:group-hover:after:translate-x-0.5 x:group-focus:after:translate-x-0.5 x:dark:text-neutral-200 x:dark:hover:text-neutral-50" title="WhatsApp"><span class="_truncate">WhatsApp</span></span></a><a href="/channels/api-services" class="x:group x:focus-visible:nextra-focus nextra-card x:flex x:flex-col x:justify-start x:overflow-hidden x:rounded-lg x:border x:border-gray-200 x:text-current x:no-underline x:dark:shadow-none x:hover:shadow-gray-100 x:dark:hover:shadow-none x:shadow-gray-100 x:active:shadow-sm x:active:shadow-gray-200 x:transition-all x:duration-200 x:hover:border-gray-300 x:bg-transparent x:shadow-sm x:dark:border-neutral-800 x:hover:bg-slate-50 x:hover:shadow-md x:dark:hover:border-neutral-700 x:dark:hover:bg-neutral-900"><span class="x:flex x:font-semibold x:items-center x:gap-2 x:p-4 x:text-gray-700 x:hover:text-gray-900 x:after:content-[&quot;→&quot;] x:after:transition-transform x:after:duration-75 x:group-hover:after:translate-x-0.5 x:group-focus:after:translate-x-0.5 x:dark:text-neutral-200 x:dark:hover:text-neutral-50" title="API & Services"><span class="_truncate">API & Services</span></span></a>
 
-<Callout type="info">
-  **Channels vs. Integrations** — think of channels as the *surface* where users meet your bot (a web widget, a phone call, WhatsApp). For connecting your bot to external systems like CRMs, databases, or custom APIs, see **[Integrations (Flows)](/integrations)**.
+<Callout>
+**Channels vs. Integrations** — think of channels as the *surface* where users meet your bot (a web widget, a phone call, WhatsApp). For connecting your bot to external systems like CRMs, databases, or custom APIs, see **[Integrations (Flows)](/integrations)**.
 </Callout>
 
 ## Managing a channel
@@ -25,26 +20,26 @@ Channels are where your bot actually talks to users. AIDA ships with three conve
 Every channel has an enable/disable toggle on the Go-Live page. Only **App Admin**, **Team Owner**, **Manager**, and **AIDA Admin** can change the status.
 
 | Channel | Behavior when disabled |
-|---|---|
+|----|----|
 | **Web/App (Chatbot)** | The chat widget stops loading for new sessions. Ongoing conversations continue until the page is refreshed. |
 | **WhatsApp** | Ongoing sessions continue and users can still send agent requests until session auto-closes. New messages receive an offline message. |
 | **Voice** | Ongoing calls proceed as normal. New incoming calls are disconnected and receive an offline message. |
 
-<Callout>
-  The offline message for Voice and WhatsApp is **editable**. Click outside the field after editing to auto-save.
+<Callout type="info">
+The offline message for Voice and WhatsApp is **editable**. Click outside the field after editing to auto-save.
 
-  Interactions that happen while a channel is disabled are not included in training data — they're only counted under **Total Conversations** in Live Data and Analytics.
+Interactions that happen while a channel is disabled are not included in training data — they’re only counted under **Total Conversations** in Live Data and Analytics.
 </Callout>
 
 ## Bot readiness
 
-Your bot's status on the Home Page tells you what's left before it can go live:
+Your bot’s status on the Home Page tells you what’s left before it can go live:
 
-| State | Status shown |
-|---|---|
-| Created from scratch / pre-built intents | In Progress |
-| DocBrain indexing failed | Indexing Failed |
-| All mandatory criteria met | Your bot is now ready to go live |
+| State                                    | Status shown                     |
+|------------------------------------------|----------------------------------|
+| Created from scratch / pre-built intents | In Progress                      |
+| DocBrain indexing failed                 | Indexing Failed                  |
+| All mandatory criteria met               | Your bot is now ready to go live |
 
 ## Accessing Go-Live
 

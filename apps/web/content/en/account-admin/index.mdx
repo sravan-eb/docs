@@ -1,20 +1,13 @@
 ---
-title: Account & Admin
-description: Everything related to your account, team members, permissions, and migrations.
+title: "Account & Admin"
+description: "This section covers your personal account settings and team-wide administration."
 ---
-
-import { Cards } from 'nextra/components'
 
 # Account & Admin
 
 This section covers your personal account settings and team-wide administration.
 
-<Cards>
-  <Cards.Card title="Profile & Password" href="/account-admin/profile" arrow />
-  <Cards.Card title="Users & Permissions" href="/account-admin/users-permissions" arrow />
-  <Cards.Card title="Team Settings" href="/account-admin/team-settings" arrow />
-  <Cards.Card title="Migration" href="/account-admin/migration" arrow />
-</Cards>
+<a href="/account-admin/profile" class="x:group x:focus-visible:nextra-focus nextra-card x:flex x:flex-col x:justify-start x:overflow-hidden x:rounded-lg x:border x:border-gray-200 x:text-current x:no-underline x:dark:shadow-none x:hover:shadow-gray-100 x:dark:hover:shadow-none x:shadow-gray-100 x:active:shadow-sm x:active:shadow-gray-200 x:transition-all x:duration-200 x:hover:border-gray-300 x:bg-transparent x:shadow-sm x:dark:border-neutral-800 x:hover:bg-slate-50 x:hover:shadow-md x:dark:hover:border-neutral-700 x:dark:hover:bg-neutral-900"><span class="x:flex x:font-semibold x:items-center x:gap-2 x:p-4 x:text-gray-700 x:hover:text-gray-900 x:after:content-[&quot;→&quot;] x:after:transition-transform x:after:duration-75 x:group-hover:after:translate-x-0.5 x:group-focus:after:translate-x-0.5 x:dark:text-neutral-200 x:dark:hover:text-neutral-50" title="Profile & Password"><span class="_truncate">Profile & Password</span></span></a><a href="/account-admin/users-permissions" class="x:group x:focus-visible:nextra-focus nextra-card x:flex x:flex-col x:justify-start x:overflow-hidden x:rounded-lg x:border x:border-gray-200 x:text-current x:no-underline x:dark:shadow-none x:hover:shadow-gray-100 x:dark:hover:shadow-none x:shadow-gray-100 x:active:shadow-sm x:active:shadow-gray-200 x:transition-all x:duration-200 x:hover:border-gray-300 x:bg-transparent x:shadow-sm x:dark:border-neutral-800 x:hover:bg-slate-50 x:hover:shadow-md x:dark:hover:border-neutral-700 x:dark:hover:bg-neutral-900"><span class="x:flex x:font-semibold x:items-center x:gap-2 x:p-4 x:text-gray-700 x:hover:text-gray-900 x:after:content-[&quot;→&quot;] x:after:transition-transform x:after:duration-75 x:group-hover:after:translate-x-0.5 x:group-focus:after:translate-x-0.5 x:dark:text-neutral-200 x:dark:hover:text-neutral-50" title="Users & Permissions"><span class="_truncate">Users & Permissions</span></span></a><a href="/account-admin/team-settings" class="x:group x:focus-visible:nextra-focus nextra-card x:flex x:flex-col x:justify-start x:overflow-hidden x:rounded-lg x:border x:border-gray-200 x:text-current x:no-underline x:dark:shadow-none x:hover:shadow-gray-100 x:dark:hover:shadow-none x:shadow-gray-100 x:active:shadow-sm x:active:shadow-gray-200 x:transition-all x:duration-200 x:hover:border-gray-300 x:bg-transparent x:shadow-sm x:dark:border-neutral-800 x:hover:bg-slate-50 x:hover:shadow-md x:dark:hover:border-neutral-700 x:dark:hover:bg-neutral-900"><span class="x:flex x:font-semibold x:items-center x:gap-2 x:p-4 x:text-gray-700 x:hover:text-gray-900 x:after:content-[&quot;→&quot;] x:after:transition-transform x:after:duration-75 x:group-hover:after:translate-x-0.5 x:group-focus:after:translate-x-0.5 x:dark:text-neutral-200 x:dark:hover:text-neutral-50" title="Team Settings"><span class="_truncate">Team Settings</span></span></a><a href="/account-admin/migration" class="x:group x:focus-visible:nextra-focus nextra-card x:flex x:flex-col x:justify-start x:overflow-hidden x:rounded-lg x:border x:border-gray-200 x:text-current x:no-underline x:dark:shadow-none x:hover:shadow-gray-100 x:dark:hover:shadow-none x:shadow-gray-100 x:active:shadow-sm x:active:shadow-gray-200 x:transition-all x:duration-200 x:hover:border-gray-300 x:bg-transparent x:shadow-sm x:dark:border-neutral-800 x:hover:bg-slate-50 x:hover:shadow-md x:dark:hover:border-neutral-700 x:dark:hover:bg-neutral-900"><span class="x:flex x:font-semibold x:items-center x:gap-2 x:p-4 x:text-gray-700 x:hover:text-gray-900 x:after:content-[&quot;→&quot;] x:after:transition-transform x:after:duration-75 x:group-hover:after:translate-x-0.5 x:group-focus:after:translate-x-0.5 x:dark:text-neutral-200 x:dark:hover:text-neutral-50" title="Migration"><span class="_truncate">Migration</span></span></a>
 
 ## Profile dropdown at a glance
 
@@ -22,7 +15,7 @@ The profile menu in the top-right header shows:
 
 - Your display name
 - Your email
-- The team you're currently logged into *(with a copy-team-ID button)*
+- The team you’re currently logged into *(with a copy-team-ID button)*
 - **Switch Team** — change teams without logging out
 - **My Profile** — view roles, edit name
 - **Account** — change password, change timezone
@@ -30,18 +23,18 @@ The profile menu in the top-right header shows:
 
 ## Who can do what
 
-| Action | Roles allowed |
-|---|---|
-| Invite users | Team Owner, Manager, AIDA Admin |
-| Revoke user roles | Team Owner, Manager, AIDA Admin |
-| Deactivate a user | Team Owner, Manager |
-| Delete a user | Team Owner only |
-| Reset another user's 2FA | Team Owner (all); Manager (below manager level) |
-| Transfer team ownership | Team Owner only |
-| Update team name | Team Owner, Manager |
-| Configure lockout policy | Team Owner, Manager |
-| Enable API services | Team Owner, Manager |
-| Migrate bots & artifacts | Team Owner, Manager, Migrations role |
+| Action                   | Roles allowed                                   |
+|--------------------------|-------------------------------------------------|
+| Invite users             | Team Owner, Manager, AIDA Admin                 |
+| Revoke user roles        | Team Owner, Manager, AIDA Admin                 |
+| Deactivate a user        | Team Owner, Manager                             |
+| Delete a user            | Team Owner only                                 |
+| Reset another user’s 2FA | Team Owner (all); Manager (below manager level) |
+| Transfer team ownership  | Team Owner only                                 |
+| Update team name         | Team Owner, Manager                             |
+| Configure lockout policy | Team Owner, Manager                             |
+| Enable API services      | Team Owner, Manager                             |
+| Migrate bots & artifacts | Team Owner, Manager, Migrations role            |
 
 ## Switching teams
 

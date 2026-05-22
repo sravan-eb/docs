@@ -1,70 +1,93 @@
 ---
-title: Getting Started with AIDA
-description: Platform overview, user roles, and everything you need to know before you start.
+title: "Getting Started"
+description: "New to AIDA? This is the right place. You'll go from a blank account to a live agent that answers real questions in about 30 minutes."
 ---
 
-import { Callout, Cards } from 'nextra/components'
+import { Callout } from 'nextra/components'
 
-# Getting Started with AIDA
+# Getting Started
 
-AIDA — Artificial Intelligence Digital Assistance — is a platform for building chatbots that handle real customer conversations. This section walks you through the essentials.
+New to AIDA? This is the right place. You'll go from a blank account to a live agent that answers real questions in about 30 minutes.
 
-<Cards>
-  <Cards.Card title="Login & Account Setup" href="/getting-started/setup" arrow />
-  <Cards.Card title="Creating Your First Bot" href="/getting-started/first-bot" arrow />
-  <Cards.Card title="Home Page Guide" href="/getting-started/home-page" arrow />
-</Cards>
+## What you'll learn
 
-## How AIDA understands users
+- **How to sign in** and find your way around the home screen
+- **How to create your first agent** with the 3-step wizard
+- **What an agent is made of** — prompt, model, tools — and how the pieces fit
+- **What to do next** once your agent is running
 
-AIDA uses two techniques — often in combination — to figure out what a user is asking:
+## Before you begin
 
-- **Machine Learning (ML)** classification matches the user's phrasing against example phrases (triggers) you define. It's forgiving — "How do I reset my password?" and "My password stopped working" can both map to the same intent.
-- **Elasticsearch exact-match** kicks in when the user's input matches a predefined trigger verbatim. It's faster and deterministic.
+- An **AIDA account** in a team. If you don't have one yet, ask your team owner to invite you, or reach out to your Enterprise Bot account team.
+- The **URL of your AIDA workspace** (looks like `https://your-tenant.aida.example.com`).
+- A few minutes to think about **what you want the agent to do**. Even a rough description ("answer questions about our shipping policy and connect people to support if they ask") is enough — AIDA can build a prompt around it.
 
-When the Classifier is disabled, only events trigger responses — see [Bot Settings → Classifier](/bot-settings/classifier) for when to turn it on.
-
-On top of both, **DocBrain** lets the bot answer questions from documents you've indexed, without hand-authoring every response. See [DocBrain](/intents-entities/docbrain).
-
-## User roles
-
-AIDA's permissions are role-based. Each user gets one or more roles that determine what they can see and do.
-
-| Role | Access |
-|---|---|
-| **Team Owner** | Full access to everything, including team deletion |
-| **Manager** | Same as Team Owner, except Delete operations (bot, user, KB) are disabled |
-| **AIDA Admin** | All pages except User Rights (activate/deactivate/delete) and Team Settings. Can assign AIDA User and AIDA Dashboard roles |
-| **AIDA User** | All pages except User Rights, Create Bot, and Team Settings |
-| **AIDA Dashboard** | Read-only: Live Data, Analytics, Profile, Account, Timezone, Logout |
-| **AIDA LLM Lab Admin** | LLM Lab + RAG Config only. Invited only by Team Owner/Manager |
-| **API & Services** | Full access to APIs & Services tab and Accounts page |
-| **Migrations** | Full access to Migrations tab and Accounts page |
-
-<Callout>
-  **AIDA User** and **AIDA Dashboard** cannot create new bots. They can only edit existing ones (or, for Dashboard, view analytics).
+<Callout type="info">
+**Don't overthink your first agent.** Your first agent doesn't have to be perfect. AIDA's wizard creates a working starting point in 3 steps. You can refine the prompt, swap the model, and add tools afterward without rebuilding anything.
 </Callout>
+
+## Read these three articles in order
+
+| Article | Time | What you'll do |
+|---|---|---|
+| [Setup](/getting-started/setup) | ~5 min | Sign in for the first time, set up 2FA if needed, find your team |
+| [Creating Your First Agent](/getting-started/first-bot) | ~10 min | Walk through the 3-step wizard and test your agent live |
+| [Home Page](/getting-started/home-page) | ~5 min | Get oriented to the home screen — bots, the mega menu, the global nav |
+
+## A note on intents and entities
+
+If you've used AIDA before (or other chatbot platforms), you might know about **intents**, **gambits**, and **entities** — pre-defined patterns the bot matches against. AIDA used to be built that way too. It isn't anymore.
+
+<Callout type="warning">
+**Intents and entities are being phased out by end of 2026.** New bots should be built as **agents** with **tool calling**, not as intent collections. Agents are easier to maintain, more capable, and handle the long tail of user phrasings that the old classifier struggled with. If you're maintaining an existing intent-based bot, see [Intents & Entities (Legacy)](/intents-entities); if you're starting fresh, jump straight to [Creating Your First Agent](/getting-started/first-bot).
+</Callout>
+
+## What's an agent? (the short version)
+
+An agent has three parts:
+
+1. **A system prompt** — what the agent is and how it should behave. The wizard generates a strong starting prompt from your description; you can edit it any time.
+2. **A model** — the LLM that does the thinking. AIDA picks a default; you can change it later.
+3. **Tools** — connections to the outside world. The most common is a **KB Tool** (knowledge base) so the agent can answer from your documents. Others include HTTP calls to APIs and Flow Tools that run visual workflows.
+
+That's all there is to it. No intent lists, no training phrases, no gambits.
+
+## Your roles, in plain English
+
+AIDA uses roles to decide what each teammate can do. Here's the short version:
+
+| Role | What this person can do |
+|---|---|
+| **Team Owner** | Everything, including delete the team |
+| **Manager** | Everything except delete bots, users, or KBs |
+| **AIDA Admin** | Create and edit bots; assign roles below this one |
+| **AIDA User** | Edit existing bots; can't create new ones |
+| **AIDA Dashboard** | Read-only — analytics and profile only |
+| **AIDA LLM Lab Admin** | Manage the model catalog and RAG configuration |
+| **API & Services** | Manage API access and service keys |
+| **Migrations** | Move bots between environments |
+
+For more, see [Users & Permissions](/account-admin/users-permissions).
 
 ## The top navigation bar
 
-Two things live in the top-right header:
+Two things live in the top-right of every screen:
 
-- **Help Bot / LLM Bot** — an in-product chatbot that answers questions about AIDA itself. Click the icon to open it.
-- **Mega Menu** — a grid of Team Configs and EB Apps (BotForge, Product Engine, Blitzico, LiveChat, etc.). What you see depends on your role.
+- **Help Bot** — an in-product agent that can answer questions about AIDA itself. Stuck on something? Open it.
+- **Mega Menu** — a grid of products and team configs. What you see depends on your role. Opening another product through the menu carries your sign-in with you — you won't have to log in again.
 
-| Role | Apps visible in Mega Menu |
+## Need help while you go?
+
+- **Stuck signing in?** [Login Issues](/troubleshooting/login-issues)
+- **Not sure what role you have?** Ask your Team Owner.
+- **Want to know what's possible before you start?** Skim the [FAQ](/faq).
+
+## What's next?
+
+| If you want to… | Go to |
 |---|---|
-| Team Owner | All products |
-| AIDA Admin | Botforge, Product Engine, Blitzico |
-| AIDA User | Product Engine, Blitzico |
-| AIDA Dashboard | Blitzico only |
-
-<Callout type="info">
-  Opening another product through the Mega Menu doesn't require you to log in again — your AIDA session carries over.
-</Callout>
-
-## Where to go next
-
-1. **New to AIDA?** Start with [Login & Account Setup](/getting-started/setup).
-2. **Ready to build?** Follow [Creating Your First Bot](/getting-started/first-bot).
-3. **Exploring the dashboard?** See [Home Page Guide](/getting-started/home-page).
+| Sign in for the first time | [Setup](/getting-started/setup) |
+| Build your first agent right now | [Creating Your First Agent](/getting-started/first-bot) |
+| Learn what the home screen offers | [Home Page](/getting-started/home-page) |
+| See everything you can configure on an agent | [Agent Configuration](/bot-settings/agent-configuration) |
+| Connect a channel | [Channels overview](/channels) |

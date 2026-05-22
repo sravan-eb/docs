@@ -1,0 +1,63 @@
+---
+title: "Alerts & Monitoring (Pulse)"
+description: "Pulse is the **Alerts & Monitoring** layer for your AIDA environment."
+---
+
+import { Callout } from 'nextra/components'
+
+# Alerts & Monitoring (Pulse)
+
+Pulse is the **Alerts & Monitoring** layer for your AIDA environment. It watches usage signals — conversations, tokens, email threads — and sends email notifications when a metric crosses a threshold, trends in an unexpected direction, or a contract is about to expire.
+
+If you're a Team Owner or Pulse App Admin, this is where you set up quota tracking, decide who gets notified, and review historical alert activity.
+
+## What you can do with Pulse
+
+| You want to… | Where to start |
+|---|---|
+| Track usage against a quota and get alerted at 80% / 100% | [Alerts → Quota threshold](/alerts-monitoring/alerts#quota-threshold-alerts) |
+| Be told when conversations spike or drop | [Alerts → Trend](/alerts-monitoring/alerts#trend-alerts) |
+| Get a reminder before a customer's contract expires | [Alerts → Contract](/alerts-monitoring/alerts#contract-expiry-alerts) |
+| Send a monthly digest of usage to stakeholders | [Alerts → Summary](/alerts-monitoring/alerts#summary-alerts) |
+| Define what a "conversation" or "token" means in your environment | [Metrics](/alerts-monitoring/metrics) |
+| Customize what the alert email says | [Email Templates](/alerts-monitoring/email-templates) |
+| Audit which alerts fired and when | [Alert History](/alerts-monitoring/alert-history) |
+| See total tokens consumed across all teams | [Token Usage](/alerts-monitoring/token-usage) |
+
+## Where to access Pulse
+
+Pulse runs as a standalone console with its own sign-in. Reach it from the Pulse URL provided by your Enterprise Bot account team — it is not embedded inside the AIDA admin UI. After sign-in, the **Dashboard** opens with four tabs:
+
+- **Usage Overview** — team-level KPI cards (or env-wide summary if you're a Pulse App Admin).
+- **Metrics** — the metrics catalog and their current values.
+- **Alerts** — the alerts you've configured.
+- **Notification Log** — the same content as [Alert History](/alerts-monitoring/alert-history).
+
+## Who can use Pulse
+
+| Role | What they can do |
+|---|---|
+| **Team Owner** | Full access — create, edit, and delete metrics, alerts, and templates for their team. |
+| **Manager** | View metrics, alerts, and history; cannot create or edit. |
+| **Pulse App Admin** | Environment-wide access. Can drill into any team's usage and see `/generated-reports` for cross-team audit. |
+
+<Callout>
+Pulse uses a separate authentication session from the AIDA admin UI. Even if you're signed into AIDA, you may need to sign in again at the Pulse URL the first time.
+</Callout>
+
+## How alerts actually work
+
+Pulse has two halves:
+
+1. **You configure** — you create a metric (what to measure), then an alert (when to fire) that points at one or more metrics and an email template.
+2. **Pulse evaluates** — a scheduler runs on a fixed cadence (every 5 minutes for quota; daily for trend, contract, summary). When a job fires, the system queries the underlying usage data, decides whether the alert should trigger, and if so, sends the email and records the result in alert history.
+
+The schedule is fixed by alert type — you don't pick "run every Tuesday at 9am". You pick the alert type, and Pulse uses the right cadence for it.
+
+## Related articles
+
+- [Configuring metrics](/alerts-monitoring/metrics)
+- [Creating an alert](/alerts-monitoring/alerts)
+- [Customizing alert emails](/alerts-monitoring/email-templates)
+- [Reviewing alert history](/alerts-monitoring/alert-history)
+- [Token Usage dashboard](/alerts-monitoring/token-usage)

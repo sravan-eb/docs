@@ -1,27 +1,27 @@
 ---
-title: Start, logic, and dev nodes
-description: Use Start and Trigger via API to begin a flow; If/Else, Change, and Template to control and transform data; Comment, REST API, Function, Delay, API response, and Debug for development; and Flow In / Flow Out to link flows together.
+title: "Start, logic, and dev nodes"
+description: "**Start** nodes are how a flow begins. **Logic** nodes branch and transform data as it moves through the flow."
 ---
 
 import { Callout } from 'nextra/components'
 
 # Start, logic, and dev nodes
 
-**Start** nodes are how a flow begins. **Logic** nodes branch and transform data as it moves through the flow. **Dev** nodes connect the flow to external systems and help you debug while you're building. **Link** nodes stitch multiple flows into a single composition.
+**Start** nodes are how a flow begins. **Logic** nodes branch and transform data as it moves through the flow. **Dev** nodes connect the flow to external systems and help you debug while you’re building. **Link** nodes stitch multiple flows into a single composition.
 
 **In this article**
 
-- [Before you begin](#before-you-begin)
-- [Starting a flow](#starting-a-flow)
-- [Branching and transforming data](#branching-and-transforming-data)
-- [Using dev nodes](#using-dev-nodes)
-- [Linking flows together](#linking-flows-together)
-- [Related articles](#related-articles)
+- Before you begin
+- Starting a flow
+- Branching and transforming data
+- Using dev nodes
+- Linking flows together
+- Related articles
 
 ## Before you begin
 
 - You should have a flow open in the workspace. See [Managing flows in AIDA](/integrations/flows-basics).
-- If you're planning to trigger this flow from an external system, know the URL, method, and authentication the caller will use.
+- If you’re planning to trigger this flow from an external system, know the URL, method, and authentication the caller will use.
 
 ## Starting a flow
 
@@ -42,14 +42,14 @@ Use **Trigger via API** to let external systems kick off a flow by calling an en
 
 **Settings:**
 
-| Field | Options |
-|---|---|
-| **Type** | REST or SOAP |
-| **Method** | GET, POST, PUT, or PATCH |
-| **URL** | The endpoint your external caller will hit |
+| Field      | Options                                    |
+|------------|--------------------------------------------|
+| **Type**   | REST or SOAP                               |
+| **Method** | GET, POST, PUT, or PATCH                   |
+| **URL**    | The endpoint your external caller will hit |
 
-<Callout type="info">
-  **Tip:** Pair a **Trigger via API** node at the start of your flow with an **API response** node (see below) at the end. The API response node sends the flow's output back to the caller synchronously.
+<Callout>
+**Tip:** Pair a **Trigger via API** node at the start of your flow with an **API response** node (see below) at the end. The API response node sends the flow’s output back to the caller synchronously.
 </Callout>
 
 ## Branching and transforming data
@@ -75,12 +75,12 @@ Use the **Change** node to transform data in place before passing the message fo
 
 **Operations:**
 
-| Operation | Effect |
-|---|---|
-| **Set** | Assign or update a value. |
-| **Change** | Transform an existing value. |
-| **Move** | Relocate a value from one property to another. |
-| **Delete** | Remove a property. |
+| Operation  | Effect                                         |
+|------------|------------------------------------------------|
+| **Set**    | Assign or update a value.                      |
+| **Change** | Transform an existing value.                   |
+| **Move**   | Relocate a value from one property to another. |
+| **Delete** | Remove a property.                             |
 
 ### Template
 
@@ -98,8 +98,8 @@ Dev nodes are listed in the order they appear in the palette.
 
 Use the **Comment** node to leave non-executing annotations on the canvas. Drag it in from the Dev palette, then double-click to edit the text.
 
-<Callout>
-  **Tip:** Use comments liberally. Future-you — and your teammates — will thank present-you when someone has to debug this flow six months from now.
+<Callout type="info">
+**Tip:** Use comments liberally. Future-you — and your teammates — will thank present-you when someone has to debug this flow six months from now.
 </Callout>
 
 ### REST API
@@ -111,7 +111,7 @@ Use the **REST API** node to call any HTTP endpoint from a flow.
 **Authentication options:**
 
 | Auth | Fields |
-|---|---|
+|----|----|
 | **Basic** | Username + Password |
 | **Bearer** | Token |
 | **OAuth2** | Grant type (Client credentials, Password, and others), Access token URL, Client ID, Client Secret, Scope |
@@ -134,14 +134,14 @@ Use the **Delay** node to pause the flow or rate-limit message throughput.
 
 ### API response
 
-Use the **API response** node to handle the response sent back from an API call. This node is used mostly in flows that were triggered via API — see the [Trigger via API](#trigger-via-api) option on the Start node.
+Use the **API response** node to handle the response sent back from an API call. This node is used mostly in flows that were triggered via API — see the Trigger via API option on the Start node.
 
 ### Debug
 
-Use the **Debug** node to log `msg.payload` (the primary data) and the full `msg` object (metadata) so you can inspect state while you're developing.
+Use the **Debug** node to log `msg.payload` (the primary data) and the full `msg` object (metadata) so you can inspect state while you’re developing.
 
-<Callout>
-  **Tip:** Leave Debug nodes in complex flows while you're iterating. You can disable their output with a single click without deleting them — and re-enable when you need to inspect again.
+<Callout type="info">
+**Tip:** Leave Debug nodes in complex flows while you’re iterating. You can disable their output with a single click without deleting them — and re-enable when you need to inspect again.
 </Callout>
 
 ## Linking flows together

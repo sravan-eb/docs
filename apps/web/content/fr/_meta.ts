@@ -5,6 +5,7 @@ export default {
   channels: 'Canaux',
   integrations: 'Intégrations (Flows)',
   analytics: 'Analytique',
+  'alerts-monitoring': 'Alerts & Monitoring',
   'account-admin': 'Compte et administration',
   troubleshooting: 'Dépannage',
   faq: 'FAQ',

@@ -1,159 +1,264 @@
 ---
-title: Data and tool integrations
-description: Connect agents to APIs, knowledge bases, databases, files, and webpages, and manage flow environment variables.
+title: "Data & Tools"
+description: "Tools are how your agent reaches into the real world — your knowledge base, your APIs, your databases, your tables. Without tools, an agent is just a clever conversationalist."
 ---
 
 import { Callout } from 'nextra/components'
 
-# Data and tool integrations
+# Data & Tools
 
-Agentic AI nodes can use six types of tool to reach outside the flow and fetch real data. Each tool has its own configuration — set it up once, then reference it from any agent. This article walks you through each tool type and shows you how to manage flow environment variables.
+Tools are how your agent reaches into the real world — your knowledge base, your APIs, your databases, your tables. Without tools, an agent is just a clever conversationalist. With tools, it can actually do things: look up a customer's order, search your help docs, schedule a meeting, file a ticket.
 
-**In this article**
+## What you'll learn
 
-- [Before you begin](#before-you-begin)
-- [Configuring an API tool](#configuring-an-api-tool)
-- [Configuring a Knowledge Base (KB) tool](#configuring-a-knowledge-base-kb-tool)
-- [Configuring a Table tool](#configuring-a-table-tool)
-- [Configuring a File tool](#configuring-a-file-tool)
-- [Configuring a SQL tool](#configuring-a-sql-tool)
-- [Configuring a Webpage tool](#configuring-a-webpage-tool)
-- [Using environment variables](#using-environment-variables)
-- [Related articles](#related-articles)
+- **What a tool is** and the six tool types AIDA supports
+- **How the agent decides which tool to call** (the description is everything)
+- **How to configure each tool type** with a concrete example
+- **How to share configuration across tools** with environment variables
 
 ## Before you begin
 
-- The SQL tool requires a **read-only** database connection string.
-- The KB tool requires a DocBrain index. See [DocBrain](/intents-entities/docbrain) for how to create one.
-- Make sure you have credentials, URLs, and keys ready before opening the tool configuration dialog.
+- You've **created an agent** ([Creating Your First Agent](/getting-started/first-bot)).
+- You have **Team Owner**, **Manager**, **AIDA Admin**, or **AIDA User** role.
+- *(For the KB Tool)* You've created a Knowledge Base in the **Knowledge Bases** section, or your agent already has one from the wizard.
+- *(For HTTP / SQL Tools)* You have the relevant credentials — an API key, a service token, a database connection string.
 
-## Configuring an API tool
+## A note on the legacy path
 
-Use an **API tool** to call any external service — CRM lookups, ticket creation, payments, translation, and so on.
+In the old intent-based world, you wired API calls and KB searches as "actions" inside specific intents. The bot only ran an action when the classifier matched that exact intent — fragile, hard to maintain.
 
-**Configuration:**
+<Callout type="info">
+**Tools replace intent actions.** In the agent world, tools are **first-class**. The agent reads each tool's description and decides on its own when to call it. This is why agents handle the long tail of user phrasings that intent classifiers always struggled with. If you're maintaining a legacy bot, see [Intents & Entities (Legacy)](/intents-entities).
+</Callout>
 
-| Field | Description |
-|---|---|
-| Tool Type | `API` |
-| Tool Name | Short identifier. |
-| Description | What the tool does. This is what the agent reads to decide when to use it. |
-| Method | `GET` or `POST`. |
-| URL | The endpoint. |
-| Response Type | Expected response format. |
-| Timeout | Request timeout. |
-| Headers | Name/value pairs. |
-| Cookies | Cookie values. |
+## The six tool types
 
-**Parameters** — each API call can take multiple parameters:
+| Tool | What it does | Typical use |
+|---|---|---|
+| **KB Tool** | Searches an indexed knowledge base | "What are your return policies?" → search docs |
+| **HTTP Tool** | Calls any REST API | "What's the status of order ABC-123?" → call orders API |
+| **Flow Tool** | Runs a visual workflow you built in AIDA Flows | "Book a service appointment" → run scheduling flow |
+| **Table Tool** | Queries a pre-uploaded data table (CSV) | "List the products available in size M" → query the product table |
+| **File Tool** | Reads from an uploaded file | "Summarize what this contract says about termination" → read uploaded PDF |
+| **SQL Tool** | Runs read-only SQL against a database | "How many tickets did we get yesterday?" → SELECT from analytics DB |
 
-| Field | Description |
-|---|---|
-| Name | Parameter name. |
-| Description | What the agent should put here. |
-| Select Type | `string`, `number`, `integer`, or `boolean`. |
-| Required | Whether this parameter is mandatory. |
-| Query Parameter | If true, appends as `?name=value`. If false, goes in the body. |
+Each tool type has its own configuration form, but the same three fields show up everywhere:
 
-## Configuring a Knowledge Base (KB) tool
+- **Tool name** — internal label
+- **Description** — what the LLM reads to decide when to call this tool. **This matters more than any other setting.**
+- **Parameters** — what the agent needs to know before calling
 
-Use a **KB tool** to let the agent read from a DocBrain or Knowledge Base — similar to a RAG lookup, but available at tool-call granularity.
+## The description is the most important field
 
-**Configuration:**
+The agent's decision to call a tool is **entirely driven by the description**. Two tools with vague descriptions ("Search the docs", "Find an answer") will confuse the agent. Two tools with sharp descriptions ("Answer billing questions for Acme business accounts", "Answer technical product questions for Acme Cloud") work perfectly.
 
-- **Tool Type** — `KB`
-- **Tool Name** and **Description**
-- **Choose DocBrain** — the knowledge base the tool should query.
-- **Index ID** — up to 3 can be shown; a single index ID is selected automatically.
-- **Auto-use Latest Index ID** — toggle on to always query the most recent index.
+**Good descriptions are:**
 
-**Advanced settings:**
+- **Specific about scope** — say what the tool *covers*, not just what it *does*.
+- **Specific about exclusions** — if there's a topic the tool can't answer, say so.
+- **Example-rich** — quote a question the tool should answer and one it shouldn't.
 
-- **Type** — Semantic or Keyword.
-- **Method** — one of three `Gpt_mix` variants.
-- **TopK** — the number of results to retrieve.
-- **Filtered Search** — filter by Doc ID, Source ID, URL, Original URL, or Doc Type.
+> *Good:* "Answer questions about Acme Coffee's hours, locations, menu, and ingredients. Use this when customers ask 'what are your hours' or 'do you have soy milk'. Don't use it for ordering or catering — those have their own tools."
 
-## Configuring a Table tool
-
-Use a **Table tool** to query structured data held in a CSV file.
-
-**Configuration:**
-
-1. Upload a **.csv** file (max 5 MB).
-2. For each header, set:
-   - **Name**
-   - **Description**
-   - **Match Type** — Exact or Close.
-   - **Type** — String, Category, Datetime, Integer, Float, or Boolean.
-
-The agent can then run SQL-like queries against the table using natural language.
-
-## Configuring a File tool
-
-Use a **File tool** to let the agent read content from PDF documents.
-
-**Configuration:**
-
-- PDF format only.
-- Up to **5 files**, **5 MB** each, with fewer than **10 pages** per file.
-
-Use the File tool for reference documents your agent needs — policy PDFs, one-pagers, product sheets.
-
-## Configuring a SQL tool
-
-Use a **SQL tool** to run read-only SQL against a connected database.
-
-**Configuration:**
-
-- **DB URL** — this must be a **read-only** connection string.
-- For each table the agent can query, define:
-  - **Table Name**
-  - **Metadata description** — helps the agent understand when and how to query the table.
+> *Bad:* "Search the coffee docs."
 
 <Callout type="warning">
-  **Warning:** The SQL tool only accepts **read-only** DB URLs. Don't give it a connection that can mutate your data — the agent's query plans are probabilistic and could corrupt state if the database is writeable.
+**Re-test after editing a description.** Even small description changes can flip the agent's behavior. After every edit, run a few representative test questions and confirm the agent still picks the right tool.
 </Callout>
 
-## Configuring a Webpage tool
+## KB Tool
 
-Use a **Webpage tool** to fetch and read live webpage content. This is ideal for pages that change frequently — pricing pages, offer pages, status dashboards.
+Searches an indexed Knowledge Base. This is the most common tool — most agents have at least one.
 
-**Configuration:**
+### When to use it
 
-- **Tool Name** and **Description**
-- **Webpage URL**
-- **Cache Minutes** — how long the cached content should be reused before a fresh fetch, so you don't hammer the target site.
+Whenever the answer lives in a document, a webpage, a manual, an FAQ, or anything else you can index.
 
-Use this tool for pages where the content changes in minutes or hours, but re-fetching on every query would be wasteful.
+### Configuration
 
-## Using environment variables
+1. Click **+** next to the **Search and add tools** dropdown in [Agent Configuration → Tools](/bot-settings/agent-configuration#tools).
+2. Pick **KB Tool**.
+3. Fill in:
+    - **Name** — e.g., `acme_product_kb`
+    - **Description** — see the section above; be specific
+    - **Knowledge Base** — pick one from your team's KBs (filtered to those matching the bot's language)
+    - **Top-K** — how many chunks to retrieve per query. Default 5. Bump to 10 if the agent often says "I don't know"
+    - **Search method** — `vector` (semantic), `hybrid` (vector + keyword), or `keyword`. **Start with `hybrid`** — it's the most forgiving
+    - **Filters** *(optional)* — restrict retrieval to chunks tagged with specific source, tag, or date
+    - **Answer mode**:
+        - **Citations on** — the agent's response includes source citations inline
+        - **Citations off** — the agent answers in its own voice without quoting
+4. Save.
 
-Flow environment variables are reusable values — API keys, config values, default parameters — accessible across every node in the current flow.
+### Concrete example
 
-### Defining a variable
+You run an e-commerce site for outdoor gear. You've indexed:
 
-1. From the workspace header, click the **⚙ Flow Environment Variables** icon.
-2. In the **Flow Env Variable** dialog, click **+ Add**.
-3. Enter a **Name**, **Value**, and **Type** for the variable.
-4. Click **Save**.
+- All product pages (`https://acme.com/products/*`)
+- The help center (`https://acme.com/help/*`)
+- A FAQ doc you wrote in Notion
 
-### Referencing a variable from a node
+You'd configure two KB Tools:
 
-| Node type | How to reference the variable |
-|---|---|
-| **Change** | Manipulate the value through the Change node's operations using the `env.*` path. |
-| **Switch** | Use the value in a conditional branch. |
-| **Template** | Use `{{env.Name}}` for dynamic substitution. |
-| **Function** | Use `env.get("Name")` inside your custom JavaScript. |
+- **Tool 1: `product_search`** — description: *"Answer questions about Acme's outdoor product catalog: hiking gear, camping equipment, apparel. Use for 'do you have a 4-person tent', 'how much does the orange jacket cost', 'what's the warranty on the backpack'."*
+- **Tool 2: `help_center`** — description: *"Answer questions about Acme's shipping, returns, account management, and order status policies. Use for 'how do I return something', 'when will my order arrive', 'how do I change my address'."*
+
+Two tools, two clear scopes — the agent will pick correctly almost every time.
+
+## HTTP Tool
+
+Calls a REST API. Use it when the answer lives in a live system, not in static documents — customer accounts, order systems, ticket queues.
+
+### Configuration
+
+1. Click **+**, pick **HTTP Tool**.
+2. Fill in:
+    - **Name** and **Description**
+    - **Method** — `GET`, `POST`, `PUT`, `PATCH`, `DELETE`
+    - **URL template** — supports variables: `https://api.acme.com/orders/{order_id}`
+    - **Headers** — static or templated
+    - **Authentication** — pick one:
+        - **None**
+        - **Basic** — username + password
+        - **Bearer** — static token
+        - **OAuth2** — client credentials or auth code; AIDA refreshes tokens for you
+    - **Body** *(for POST/PUT/PATCH)* — JSON template with variables
+    - **Parameter schema** — declares which user inputs the agent must collect before calling. The LLM will ask the user for any missing required ones.
+    - **Response mapping** — which response fields the tool returns to the agent
+3. Save.
+
+### Concrete example
+
+You want the agent to look up an order's status. Configure:
+
+- **Name:** `get_order_status`
+- **Description:** *"Look up the current status of an Acme order by order number. Use when customers ask 'where's my order ABC-123', 'has my order shipped', 'is my order delayed'. You must have the order number before calling."*
+- **Method:** GET
+- **URL template:** `https://api.acme.com/v2/orders/{order_id}`
+- **Auth:** Bearer with the static service token
+- **Parameter schema:** `order_id` (required, string)
+- **Response mapping:** `status`, `tracking_url`, `expected_delivery_date`
+
+When a customer says "where's my order", the agent first checks if it knows the order number. If not, it asks the user. Once it has the number, it calls the tool, gets the status, and composes a reply.
+
+## Flow Tool
+
+Delegates to an AIDA Flow you've built. Use it for **multi-step automations** that the agent shouldn't try to compose itself — "book an appointment", "process a return", "onboard a new customer".
+
+### Configuration
+
+1. Build the flow first in [Flows Basics](/integrations/flows-basics).
+2. In Agent Configuration → Tools, click **+**, pick **Flow Tool**.
+3. Fill in:
+    - **Name** and **Description** (the description tells the agent when to delegate)
+    - **Flow** — pick from your deployed flows
+    - **Parameter mapping** — map the agent's conversation variables to the flow's input fields
+4. Save.
+
+When the agent decides this tool is needed, it calls the flow with the mapped inputs, the flow runs through its node sequence, and any variables it sets via a Flow Out node come back to the agent.
+
+## Table Tool
+
+Queries a CSV table you've uploaded to your team. Useful for lightweight lookups against structured data that doesn't change often.
+
+### Configuration
+
+1. Upload your CSV in the team's **Tables** section.
+2. In Agent Configuration → Tools, click **+**, pick **Table Tool**.
+3. Configure:
+    - **Name** and **Description**
+    - **Table** — pick from your uploaded tables
+    - **Key column** — the column the agent looks values up by
+    - **Return columns** — which columns the agent gets back
+
+### Concrete example
+
+You sell software at multiple price points. Upload a CSV with columns `plan_name`, `monthly_price`, `annual_price`, `features`. Then a Table Tool with:
+
+- Description: *"Look up Acme plan pricing and features."*
+- Key column: `plan_name`
+- Return columns: all
+
+The agent can now answer "how much is the Pro plan" by looking up the row where `plan_name = "Pro"`.
+
+## File Tool
+
+Lets the agent read from a specific uploaded file. Different from KB Tool: file tools read the *whole file* into the LLM context (good for short, important documents), where KB Tools retrieve just the relevant chunks (good for large corpora).
+
+### Configuration
+
+1. Upload the file in the team's **Files** section.
+2. Configure the tool:
+    - **Name** and **Description**
+    - **File** — pick from your uploaded files
 
 <Callout>
-  **Tip:** Keep API keys and secrets in environment variables rather than hardcoding them into nodes. Environment variables are the right layer for values that change per environment — dev, staging, production.
+**File size affects cost.** Every File Tool call includes the full file in the LLM's input. Big files = big token bills. For anything over a few pages, use a KB Tool instead.
 </Callout>
 
-## Related articles
+## SQL Tool
 
-- [AI and agent nodes](/integrations/ai-agents)
-- [Working in the flow workspace](/integrations/workspace)
-- [Configuring your agent](/bot-settings/agent-configuration)
-- [DocBrain](/intents-entities/docbrain)
+Runs **read-only** SQL against a database. Powerful and dangerous — most teams need a developer to set this up safely.
+
+### Configuration
+
+1. Get a **read-only** database connection string from your DBA. AIDA refuses write operations, but use a read-only user as defense in depth.
+2. Configure:
+    - **Name** and **Description**
+    - **Connection string**
+    - **Allowed tables** — optional whitelist
+    - **Row limit** — caps the result size (default 100)
+
+The agent generates SQL on the fly based on the user's question. Test thoroughly.
+
+<Callout type="warning">
+**Sensitive data risk.** SQL Tools have access to whatever the connection string grants. Don't connect to databases with sensitive customer data unless your prompt has strong guardrails about what the agent can return. Consider building specific HTTP Tools that hit a curated API instead.
+</Callout>
+
+## Webpage Tool
+
+Reads a single webpage by URL each time it's called. Useful when the agent needs **current** content from a public page — today's special, this week's announcement.
+
+Different from a KB Tool: KB Tools read from a pre-indexed snapshot; Webpage Tools fetch live.
+
+### Configuration
+
+- **Name** and **Description**
+- **URL** — supports templating if the URL varies
+
+## Environment variables — share config across tools
+
+If multiple tools call the same API, you can store the base URL or token once as an environment variable instead of pasting it into every tool.
+
+1. Go to **Workspace → Variables**.
+2. Click **+ Add variable**.
+3. Set a name (`ACME_API_BASE`) and value (`https://api.acme.com/v2`).
+4. Reference it in your tools as `{ACME_API_BASE}/orders/{order_id}`.
+
+Updating the variable updates every tool that references it. Useful when staging URLs change or when you rotate API keys.
+
+## Who can manage tools
+
+| Action | Roles |
+|---|---|
+| View tool list | All roles |
+| Create / edit / delete tools | Team Owner, Manager, AIDA Admin |
+| Attach a tool to an agent | Team Owner, Manager, AIDA Admin |
+
+## Common pitfalls
+
+| Pitfall | Fix |
+|---|---|
+| Agent doesn't call the tool when it should | Make the description sharper — quote example questions |
+| Agent calls the wrong tool | Make every tool's description non-overlapping — be explicit about scope and exclusions |
+| Tool errors silently | Check the response mapping. If the API returns an error field, mention it in the description |
+| Tool is too slow on voice channel | Enable **Announce Before Tool Call** in Agent Configuration so the agent says "Let me check…" while the tool runs |
+
+## What's next?
+
+| If you want to… | Go to |
+|---|---|
+| Build a multi-step flow to attach as a tool | [Flows Basics](/integrations/flows-basics) |
+| Configure prompts and the model | [Agent Configuration](/bot-settings/agent-configuration) |
+| Inspect why DocBrain gave a wrong answer | [Integration Issues](/troubleshooting/integration-issues) |
+| Migrate from a legacy intent+action setup | [Intents & Entities (Legacy) → Migration path](/intents-entities#migration-path-how-to-move-an-intent-based-bot-to-an-agent) |
